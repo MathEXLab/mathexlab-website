@@ -1,0 +1,16 @@
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <p><strong>{{ site.Title }}</strong><br>
+      Department of Mechanical Engineering<br>
+      College of Design and Engineering<br>
+      National University of Singapore</p>
+    <ul>
+      {{ with site.GetPage "/contact" }}<li><a href="{{ .RelPermalink }}">Contact</a></li>{{ end }}
+      <li><a href="https://github.com/MathEXLab">GitHub</a></li>
+      {{ range site.Params.ananke_socials }}
+        <li><a href="{{ .url }}">{{ if eq .name "linkedin" }}LinkedIn{{ else }}{{ .name | title }}{{ end }}</a></li>
+      {{ end }}
+      <li>© {{ site.Title }} {{ now.Year }}</li>
+    </ul>
+  </div>
+</footer>

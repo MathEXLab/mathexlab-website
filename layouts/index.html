@@ -1,71 +1,87 @@
 {{ define "main" }}
-<main class="page-shell">
-
-  {{ range .Params.sections }}
-    <section id="{{ .id }}" class="content-section">
-      <h2 class="section-title">{{ .title }}</h2>
-
-      {{ with .intro }}
-        <div class="section-intro">
-          {{ range . }}
-            <div class="section-intro__item">{{ . | markdownify }}</div>
-          {{ end }}
-        </div>
+{{ $hero := .Params.featured_image | default "/main.001/main_colored_bw.001.png" }}
+<section class="hero" aria-labelledby="title">
+  <figure class="banner">
+    <img src="{{ $hero }}" alt="" fetchpriority="high">
+  </figure>
+  {{/* Title and line on the left of the text column; the principal investigator, taken from the
+       first entry of the "pi" section of the People page, beside them. */}}
+  <div class="wrap hero-copy">
+    {{ $pi := false }}
+    {{ with site.GetPage "/people" }}
+      {{ range .Params.sections }}{{ if eq .id "pi" }}{{ $pi = index .people 0 }}{{ end }}{{ end }}
+    {{ end }}
+    {{ with $pi }}
+      <div class="hero-pi">
+        {{ with .image }}<span class="portrait"><img src="{{ . }}" alt=""></span>{{ end }}
+        {{ partial "person-links.html" .links }}
+      </div>
+    {{ end }}
+    <div>
+      <h1 id="title">{{ .Title }}</h1>
+      {{ with .Params.description }}<p class="intro">{{ . }}</p>{{ end }}
+      {{ with $pi }}
+        <p class="hero-who"><strong>{{ .name }}</strong>, {{ .role }}<br>
+          Department of Mechanical Engineering · College of Design and Engineering · National University of Singapore</p>
       {{ end }}
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  {{/* Sections written in the front matter, such as "What We Do". */}}
+  {{ range .Params.sections }}
+    <section class="row" id="{{ .id }}">
+      <h2>{{ .title }}</h2>
+      <div>
+        {{ range .intro }}<p>{{ . | markdownify }}</p>{{ end }}
+      </div>
     </section>
   {{ end }}
 
-  {{ .Content }}
-
-  {{ $mainSections := .Params.main_sections | default (slice "post") }}
-
-  {{ range $mainSections }}
-    {{ $sectionName := . }}
-    {{ $sectionPage := $.Site.GetPage (printf "/%s" $sectionName) }}
-
-    {{ with $sectionPage }}
-      {{ $page := . }}
-      {{ $hasFeatured := false }}
-
-      {{ range $page.Params.sections }}
-        {{ range .projects }}
-          {{ if .featured }}
-            {{ $hasFeatured = true }}
-          {{ end }}
-        {{ end }}
-      {{ end }}
-
-      {{ if $hasFeatured }}
-        <section class="content-section">
-          <div class="section-header">
-            <h2 class="section-title">{{ $page.Title }}</h2>
-            {{ with $page.Params.description }}
-              <p class="section-intro">{{ . }}</p>
+  {{/* Research areas, from data/publication_topics.yaml: framed plates across the full width of the
+       page. Each is one link to the publication list filtered by that area. The description of an
+       area is laid over its picture on hover; see ".areas" in the stylesheet. */}}
+  {{ with site.GetPage "/publications" }}
+    {{ $list := .RelPermalink }}
+    {{ range site.Data.publication_topics.filters }}
+      {{ if eq .id "area" }}
+        <section class="row wide" id="research-areas">
+          <h2>Research areas</h2>
+          <ul class="areas">
+            {{/* The box of a plate has one of three shapes, by the width of the window and the place of
+                 the area in the list (see ".areas" in the stylesheet): the two plates of a last row of
+                 two are wide, and a plate alone in the last row of two columns is a band. */}}
+            {{ $n := len .options }}
+            {{ range $i, $a := .options }}
+              {{ $wide := and (eq (mod $n 3) 2) (ge $i (sub $n 2)) }}
+              {{ $band := and (eq (mod $n 2) 1) (eq $i (sub $n 1)) }}
+              <li{{ if not .image }} class="no-picture"{{ end }}>
+                {{ $id := .id }}
+                {{/* The link is named by the area and "Related publications"; the description is read after it. */}}
+                <a href="{{ $list }}?area={{ .id }}" data-area="{{ .id }}" aria-labelledby="area-{{ .id }}-name area-{{ .id }}-more"{{ with .description }} aria-describedby="area-{{ $id }}-text"{{ end }}>
+                  <span class="area-image{{ with .fit }} {{ . }}{{ end }}{{ if eq .anchor "top" }} top{{ end }}">{{ with .image }}<picture>
+                    {{- if and $wide $a.image_wide }}<source media="(min-width:62.0625rem)" srcset="{{ $a.image_wide }}">{{ end }}
+                    {{- if and $band $a.image_band }}<source media="(min-width:47.0625rem) and (max-width:62rem)" srcset="{{ $a.image_band }}">{{ end }}
+                    {{- with $a.image_wide }}<source media="(min-width:30.0625rem) and (max-width:47rem)" srcset="{{ . }}">{{ end -}}
+                    <img src="{{ . }}" alt="" loading="lazy"></picture>{{ end }}</span>
+                  <div class="area-body">
+                    <h3 id="area-{{ .id }}-name">{{ .title }}</h3>
+                    {{ with .description }}<p class="area-text" id="area-{{ $id }}-text">{{ . }}</p>{{ end }}
+                    {{ with .credit }}<p class="area-credit">Adapted from {{ . }}</p>{{ end }}
+                  </div>
+                  {{/* The foot of the plate: the words on the left, an arrow on the right. */}}
+                  <span class="area-more"><span id="area-{{ .id }}-more">Related publications</span><svg viewBox="0 0 24 12" width="24" height="12" aria-hidden="true" focusable="false"><path d="M0 6h22.5M17 .8 22.5 6 17 11.2" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span>
+                </a>
+              </li>
             {{ end }}
-          </div>
-
-          <div class="highlight-mini-grid">
-            {{ range $page.Params.sections }}
-              {{ $sectionBlock := . }}
-              {{ range $sectionBlock.projects }}
-                {{ if .featured }}
-                  {{ $project := . }}
-                  <a href="{{ $page.RelPermalink }}#{{ $project.id }}" class="highlight-mini-card">
-                    {{ with $project.poster }}
-                      <img src="{{ . }}" alt="{{ $project.title }}">
-                    {{ end }}
-                    <h3>{{ $project.title }}</h3>
-                    {{ with $project.summary }}
-                      <p>{{ . | truncate 120 }}</p>
-                    {{ end }}
-                  </a>
-                {{ end }}
-              {{ end }}
-            {{ end }}
-          </div>
+          </ul>
         </section>
       {{ end }}
     {{ end }}
   {{ end }}
-</main>
+
+  {{/* The Markdown body of content/_index.md. Its first heading becomes the subject on the left. */}}
+  {{ with .Content }}<section class="md-row">{{ . }}</section>{{ end }}
+</div>
 {{ end }}

@@ -1,7 +1,8 @@
 baseURL = "https://www.mathexlab.com/"
 languageCode = 'en-us'
 title = 'MathEXLab'
-theme = 'ananke'
+# The site no longer uses a theme: every template is in layouts/ and the stylesheet is static/css/custom.css.
+disableKinds = ['taxonomy', 'term']
 
 [markup.goldmark.renderer]
 unsafe = true

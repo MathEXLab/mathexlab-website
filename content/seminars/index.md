@@ -8,7 +8,7 @@ featured_image_3: "/images/seminars/3.jpg"
 layout: "seminars"
 menu:
   main:
-    weight: 5
+    weight: 6
 
 sections:
   - id: "about"

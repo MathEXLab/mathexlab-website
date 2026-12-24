@@ -1,0 +1,7 @@
+{{/* The links of one person as icons, without a wrapper. Receives the `links` map.
+     The icon files are in static/images/icons/; the name of each link is its alternative text and tooltip. */}}
+{{ with .email }}<a class="icon-link" href="mailto:{{ . }}" title="Email"><img src="/images/icons/email.png" alt="Email" width="24" height="24" loading="lazy"></a>{{ end }}
+{{ with .linkedin }}<a class="icon-link" href="{{ . }}" target="_blank" rel="noopener" title="LinkedIn"><img src="/images/icons/linkedin.png" alt="LinkedIn" width="24" height="24" loading="lazy"></a>{{ end }}
+{{ with .scholar }}<a class="icon-link" href="{{ . }}" target="_blank" rel="noopener" title="Google Scholar"><img src="/images/icons/scholar.png" alt="Google Scholar" width="24" height="24" loading="lazy"></a>{{ end }}
+{{ with .researchgate }}<a class="icon-link" href="{{ . }}" target="_blank" rel="noopener" title="ResearchGate"><img src="/images/icons/researchgate.png" alt="ResearchGate" width="24" height="24" loading="lazy"></a>{{ end }}
+{{ with .github }}<a class="icon-link" href="{{ . }}" target="_blank" rel="noopener" title="GitHub"><img src="/images/icons/github.png" alt="GitHub" width="24" height="24" loading="lazy"></a>{{ end }}

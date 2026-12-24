@@ -56,21 +56,10 @@
   {{ template "fetchOEmbedHTML" $bskyReq }}
 
 {{- else if in $url "linkedin.com" -}}
-<div style="border-radius: 12px; overflow: hidden; width:100%;">
-  <iframe src="{{ $url | safeURL }}"
-          height="{{ $height }}"
-          width="100%"
-          frameborder="0"
-          allowfullscreen
-          title="LinkedIn Post"
-          style="display:block;width:100%;border:0;"></iframe>
+<div class="embed">
+  <iframe src="{{ $url | safeURL }}" height="{{ $height }}" title="LinkedIn post" loading="lazy" allowfullscreen></iframe>
 </div>
-
-<p style="margin-top:0.5rem;">
-  <a href="{{ $link }}" target="_blank" rel="noopener noreferrer" class="link dim">
-    View on LinkedIn →
-  </a>
-</p>
+<p><a href="{{ $link }}" target="_blank" rel="noopener noreferrer">View on LinkedIn</a></p>
 
 {{- else -}}
   {{- errorf "Unsupported url format or social platform." -}}

@@ -1,19 +1,11 @@
 {{ define "main" }}
-
-<main class="page-shell">
-
-  {{ with .Params.intro }}
-    <p class="section-intro">{{ . }}</p>
-  {{ end }}
-
-  <div class="gallery-grid">
+{{ partial "page-head.html" . }}
+<div class="wrap">
+  {{ with .Params.intro }}<p>{{ . }}</p>{{ end }}
+  <ul class="gallery">
     {{ range .Params.gallery_images }}
-      <div class="gallery-item">
-        <img src="{{ .src }}" alt="">
-      </div>
+      <li><a href="{{ .src }}"><img src="{{ .src }}" alt="" loading="lazy"></a></li>
     {{ end }}
-  </div>
-
-</main>
-
+  </ul>
+</div>
 {{ end }}

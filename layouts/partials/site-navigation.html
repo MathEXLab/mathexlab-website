@@ -1,49 +1,6 @@
-<nav class="site-nav">
-  <div class="site-nav__desktop">
-    <div class="site-nav__inner">
-      <a href="{{ "/" | relURL }}" class="site-nav__brand">
-        {{ with site.Params.site_logo }}
-          <img src="{{ . | relURL }}" alt="{{ site.Title }}" class="site-nav__logo__desktop">
-        {{ else }}
-          <span class="site-nav__title">{{ site.Title }}</span>
-        {{ end }}
-      </a>
-
-      <ul class="site-nav__links">
-        {{ range site.Menus.main }}
-          {{ $isActive := or (eq $.Page.RelPermalink .URL) (and (ne .URL "/") (strings.HasPrefix $.Page.RelPermalink .URL)) }}
-          <li><a href="{{ .URL }}"{{ if $isActive }} class="active"{{ end }}>{{ .Name }}</a></li>
-        {{ end }}
-      </ul>
-    </div>
-  </div>
-
-  <div class="site-nav__mobile">
-    <div class="page-shell site-nav__mobile-bar">
-      <a href="{{ "/" | relURL }}" class="site-nav__brand">
-        {{ with site.Params.site_logo }}
-          <img src="{{ . | relURL }}" alt="{{ site.Title }}" class="site-nav__logo__mobile">
-        {{ else }}
-          <span class="site-nav__title">{{ site.Title }}</span>
-        {{ end }}
-      </a>
-
-      <details class="site-nav__drawer">
-        <summary class="site-nav__toggle" aria-label="Open menu">
-          <span></span>
-          <span></span>
-          <span></span>
-        </summary>
-
-        <div class="site-nav__drawer-panel">
-          <ul class="site-nav__drawer-links">
-            {{ range site.Menus.main }}
-              {{ $isActive := or (eq $.Page.RelPermalink .URL) (and (ne .URL "/") (strings.HasPrefix $.Page.RelPermalink .URL)) }}
-              <li><a href="{{ .URL }}"{{ if $isActive }} class="active"{{ end }}>{{ .Name }}</a></li>
-            {{ end }}
-          </ul>
-        </div>
-      </details>
-    </div>
-  </div>
-</nav>
+{{/* Menu entries come from the `menu: main:` front matter of each page. */}}
+{{ $here := .RelPermalink }}
+{{ range site.Menus.main }}
+  {{ $active := or (eq $here .URL) (and (ne .URL "/") (strings.HasPrefix $here .URL)) }}
+  <a href="{{ .URL }}"{{ if $active }} aria-current="page"{{ end }}>{{ .Name }}</a>
+{{ end }}

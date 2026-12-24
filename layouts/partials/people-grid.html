@@ -1,8 +1,5 @@
-<div class="people-grid">
+<ul class="people-mini">
   {{ range . }}
-    <div class="person-item">
-      <img src="{{ .image }}" alt="{{ .name }}">
-      <div class="person-label">{{ .name }}</div>
-    </div>
+    <li><img src="{{ .image }}" alt="" loading="lazy">{{ .name }}</li>
   {{ end }}
-</div>
+</ul>

@@ -1,78 +1,56 @@
 {{ define "main" }}
-<main class="page-shell">
-
+{{ partial "page-head.html" . }}
+{{ partial "lead-figure.html" . }}
+{{/* Without scripts the biographies cannot open, so they are shown in place. */}}
+<noscript><style>dialog.bio{display:block;position:static;width:auto;max-height:none;margin-top:.6rem}dialog.bio .bio-top,dialog.bio .portrait,dialog.bio h2,dialog.bio .affiliation,dialog.bio .links,.member [data-bio]:not(.portrait){display:none}dialog.bio .bio-body{display:block;padding:0}</style></noscript>
+<div class="wrap">
   {{ range .Params.sections }}
-    <section id="{{ .id }}" class="content-section">
-      <div class="section-header">
-        <h2 class="section-title">{{ .title }}</h2>
-      </div>
-
-      {{ with .people }}
-        {{ if gt (len .) 0 }}
-          <div class="people-page-grid">
-            {{ range . }}
-              {{ $person := . }}
-              <article class="people-page-card">
-                {{ with $person.image }}
-                  <img src="{{ . }}" alt="{{ $person.name }}" class="people-page-image">
+    <section class="group" id="{{ .id | anchorize }}">
+      <h2>{{ .title }}</h2>
+      {{ if .groups }}
+        {{/* Alumni: one table per group. Year and Present position are shown in every table once anybody has a value,
+             so that the columns line up; Thesis is shown only in a group where somebody has one. */}}
+        {{ $year := false }}{{ $now := false }}
+        {{ range .groups }}{{ range .people }}
+          {{ if .year }}{{ $year = true }}{{ end }}{{ if .now }}{{ $now = true }}{{ end }}
+        {{ end }}{{ end }}
+        {{ range .groups }}
+          <h3 class="alumni-title">{{ .title }}</h3>
+          {{ with .people }}
+            {{ $thesis := false }}
+            {{ range . }}{{ if .thesis }}{{ $thesis = true }}{{ end }}{{ end }}
+            <table class="alumni">
+              <thead>
+                <tr>
+                  <th scope="col" class="c-name">Name</th>
+                  {{ if $year }}<th scope="col" class="c-year">Year</th>{{ end }}
+                  {{ if $now }}<th scope="col">Present position</th>{{ end }}
+                  {{ if $thesis }}<th scope="col" class="c-thesis">Thesis</th>{{ end }}
+                </tr>
+              </thead>
+              <tbody>
+                {{ range . }}
+                  <tr>
+                    <th scope="row">{{ if .url }}<a href="{{ .url }}" target="_blank" rel="noopener">{{ .name }}</a>{{ else }}{{ .name }}{{ end }}</th>
+                    {{ if $year }}<td data-label="Year">{{ .year }}</td>{{ end }}
+                    {{ if $now }}<td data-label="Present position">{{ .now }}</td>{{ end }}
+                    {{ if $thesis }}<td data-label="Thesis">{{ if and .thesis .thesis_url }}<a href="{{ .thesis_url }}" target="_blank" rel="noopener">{{ .thesis }}</a>{{ else }}{{ .thesis }}{{ end }}</td>{{ end }}
+                  </tr>
                 {{ end }}
-
-                <h3 class="people-page-name">{{ $person.name }}</h3>
-
-                {{ with $person.role }}
-                  <p class="people-page-role">{{ . }}</p>
-                {{ end }}
-
-                {{ with .links }}
-                  <div class="people-links">
-
-                    {{ with .email }}
-                    <a href="mailto:{{ . }}" class="people-link" title="Email">
-                      <img src="/images/icons/email.png" alt="Email">
-                    </a>
-                    {{ end }}
-
-                    {{ with .linkedin }}
-                    <a href="{{ . }}" target="_blank" rel="noopener" class="people-link" title="LinkedIn">
-                      <img src="/images/icons/linkedin.png" alt="LinkedIn">
-                    </a>
-                    {{ end }}
-
-                    {{ with .scholar }}
-                    <a href="{{ . }}" target="_blank" rel="noopener" class="people-link" title="Google Scholar">
-                      <img src="/images/icons/scholar.png" alt="Google Scholar">
-                    </a>
-                    {{ end }}
-
-                    {{ with .researchgate }}
-                    <a href="{{ . }}" target="_blank" rel="noopener" class="people-link" title="Research Gate">
-                      <img src="/images/icons/researchgate.png" alt="Research Gate">
-                    </a>
-                    {{ end }}
-
-                    {{ with .github}}
-                    <a href="{{ . }}" target="_blank" rel="noopener" class="people-link" title="GitHub">
-                      <img src="/images/icons/github.png" alt="GitHub">
-                    </a>
-                    {{ end }}
-
-                  </div>
-                  {{ end }}
-
-                {{ with $person.bio }}
-                  <div class="people-page-bio">
-                    <p>{{ . }}</p>
-                  </div>
-                {{ end }}
-              </article>
-            {{ end }}
-          </div>
-        {{ else }}
-          <p class="section-intro">Details will be added here.</p>
+              </tbody>
+            </table>
+          {{ else }}
+            <p class="empty">Details will be added here.</p>
+          {{ end }}
         {{ end }}
+      {{ else if .people }}
+        <ul class="team">
+          {{ range .people }}{{ partial "profile.html" (dict "person" . "id" (printf "bio-%s" (.name | anchorize))) }}{{ end }}
+        </ul>
+      {{ else }}
+        <p class="empty">Details will be added here.</p>
       {{ end }}
     </section>
   {{ end }}
-
-</main>
+</div>
 {{ end }}
