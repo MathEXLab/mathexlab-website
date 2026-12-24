@@ -6,6 +6,7 @@ menu:
   main:
     weight: 4
 
+# The featured publications below are not shown on the site at present.
 sections:
 
   - id: "selected"
@@ -36,4 +37,7 @@ sections:
 
 ---
 ## Full publication list
-{{< scholar-feed user="all_publications" limit="20" sort="year_desc" title="All Publications" >}}
+
+We work on mathematics and (X)AI for complex systems. The list can be filtered by research area.
+
+{{< scholar-feed user="all_publications" >}}

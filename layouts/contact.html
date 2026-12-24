@@ -1,21 +1,34 @@
 {{ define "main" }}
-<main class="page-shell">
+{{ partial "page-head.html" . }}
+{{ partial "lead-figure.html" . }}
+<div class="wrap">
+  {{/* Every block of this page is drawn by partials/contact-card.html, so that a person to write to
+       and an open position look the same: picture, name or title, one grey line, text, links. */}}
 
+  {{/* People to write to, from the front matter of this page. The `title` of each is the subject on the left. */}}
   {{ range .Params.sections }}
-    <section id="{{ .id }}" class="content-section">
-      <div class="section-header">
-        <h2 class="section-title">{{ .title }}</h2>
-      </div>
-
-      {{ with .people }}
-        {{ if gt (len .) 0 }}
-          {{ partial "contact-card.html" . }}
-        {{ else }}
-          <p class="section-intro">Details will be added here.</p>
-        {{ end }}
-      {{ end }}
-    </section>
+    {{ range .people }}
+      <section class="row">
+        <h2>{{ .title | default .name }}</h2>
+        <ul class="entries">
+          {{ partial "contact-card.html" (dict "heading" .name "meta" .role "text" .bio "links" .links "image" .image) }}
+        </ul>
+      </section>
+    {{ end }}
   {{ end }}
 
-</main>
+  {{/* Open positions, from the front matter of content/positions/_index.md. */}}
+  {{ with site.GetPage "/positions" }}
+    {{ range .Params.sections }}
+      <section class="row" id="{{ .id }}">
+        <h2>{{ .title }}</h2>
+        <ul class="entries">
+          {{ range .people }}
+            {{ partial "contact-card.html" (dict "heading" .title "href" .page "meta" .status "text" .role "facts" .bio "links" .links "image" .image) }}
+          {{ end }}
+        </ul>
+      </section>
+    {{ end }}
+  {{ end }}
+</div>
 {{ end }}

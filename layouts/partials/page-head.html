@@ -1,0 +1,14 @@
+{{/* Title block of a section page. The lede is the page's `description`, or its `summary`. */}}
+<header class="wrap page-head">
+  {{ with .Parent }}
+    {{ if not .IsHome }}
+      {{/* The positions section has no page of its own: its entries are on the Contact page. */}}
+      {{ $back := .RelPermalink }}
+      {{ if eq .Path "/positions" }}{{ with site.GetPage "/contact" }}{{ $back = printf "%s#open-positions" .RelPermalink }}{{ end }}{{ end }}
+      <p class="crumb"><a href="{{ $back }}">{{ .Title }}</a></p>
+    {{ end }}
+  {{ end }}
+  <h1>{{ .Title }}</h1>
+  {{ with (.Params.description | default .Params.summary) }}<p class="lede">{{ . }}</p>{{ end }}
+  {{ with .Params.status }}<p class="status">{{ . }}</p>{{ end }}
+</header>

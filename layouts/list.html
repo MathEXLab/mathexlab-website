@@ -1,0 +1,22 @@
+{{/* Default for a section that names no `layout` of its own: the title block, the Markdown body, then the pages inside the section. */}}
+{{ define "main" }}
+{{ partial "page-head.html" . }}
+<div class="wrap">
+  {{ with .Content }}<section class="md-row">{{ . }}</section>{{ end }}
+  {{ with .Pages }}
+    <section class="row">
+      <h2>In this section</h2>
+      <ul class="entries">
+        {{ range . }}
+          <li class="plain">
+            <div>
+              <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+              {{ with (.Params.description | default .Params.summary) }}<p>{{ . }}</p>{{ end }}
+            </div>
+          </li>
+        {{ end }}
+      </ul>
+    </section>
+  {{ end }}
+</div>
+{{ end }}

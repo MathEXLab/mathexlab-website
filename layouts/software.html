@@ -1,0 +1,32 @@
+{{ define "main" }}
+{{ partial "page-head.html" . }}
+<div class="wrap">
+  {{ with .Content }}<div class="page-note">{{ . }}</div>{{ end }}
+  {{/* One row per package of the front matter: icon and name on the left, the rest on the right.
+       The icons are in static/images/software/; a package without one simply has none. */}}
+  {{ range .Params.packages }}
+    <section class="row" id="{{ .name | anchorize }}">
+      <div class="software-name">
+        {{ with .icon }}<img class="software-icon" src="{{ . }}" alt="" width="48" height="48">{{ end }}
+        <h2>{{ .name }}</h2>
+      </div>
+      <div>
+        {{ with .summary }}<p>{{ . }}</p>{{ end }}
+        {{ $facts := slice }}
+        {{ with .language }}{{ $facts = $facts | append . }}{{ end }}
+        {{ with .license }}{{ $facts = $facts | append . }}{{ end }}
+        {{ with $facts }}<p class="status">{{ delimit . " · " }}</p>{{ end }}
+        {{/* The link to the repository: the GitHub mark, the words and an arrow in a hairline frame.
+             See ".repo" in the stylesheet. */}}
+        {{ with .repo }}<p class="repo"><a href="{{ . }}" target="_blank" rel="noopener"><img src="/images/icons/github.png" alt="" width="18" height="18"><span>View on GitHub</span>{{ partial "arrow-out.html" }}</a></p>{{ end }}
+        {{ with .papers }}
+          <h4>Papers</h4>
+          <ul class="refs plain">
+            {{ range . }}<li>{{ if .url }}<a href="{{ .url }}" target="_blank" rel="noopener">{{ .title }}</a>{{ else }}{{ .title }}{{ end }}</li>{{ end }}
+          </ul>
+        {{ end }}
+      </div>
+    </section>
+  {{ end }}
+</div>
+{{ end }}

@@ -1,0 +1,205 @@
+# Research areas of the publication list (the Publications page).
+#
+# The list itself comes from static/scholar/all_publications.json. This file adds the research
+# area or areas of each paper. Papers are matched by title (letters and digits only, any
+# capitalisation), so a title must be the same as in that file.
+#
+# `filters` defines the rows of filter buttons. Each row has an `id`; a paper is given its
+# values under a key of the same name. A paper with no value for a row is still in the list,
+# but is shown only while that row is set to "All".
+#
+# An option of the `area` row may have a picture and a `description`, both used on the home
+# page. The picture is a figure from one of the lab's papers, named under `source` (a note for
+# the lab; it is not shown). `credit` is the short form of it that is printed in small grey
+# type under the name, after the words "Adapted from".
+#
+# The pictures are made as one set by scripts/area_pictures/make_area_pictures.py: each is
+# fitted and centred on a canvas of the shape of its box, recoloured into the two colours of
+# the site, and lettered in the site's typeface at one size. A box on the home page has one of
+# three shapes, depending on the width of the window and on the place of the area in the list,
+# so each picture comes in three files:
+#   image        1200 x 760   rows of three or two plates, and phones
+#   image_wide   1500 x 600   the two wide plates of a last row of two, and small tablets
+#   image_band   1840 x 552   a single plate across a whole row
+# Only `image` is needed; where one of the others is missing, `image` is shown in its place.
+# Keep a description to about 250 characters, so that it fits over the picture.
+#
+# A paper that has no year (and none in its venue) is not shown in the list.
+#
+# The descriptions are a first draft written from the paper titles. Please correct them.
+#
+# The tags below are a first pass made from the titles. Please correct them.
+
+filters:
+  - id: area
+    title: "Research area"
+    options:
+      - id: physics-ai
+        title: "Physics + AI"
+        image: "/images/areas/skill-maps.jpg"
+        image_wide: "/images/areas/skill-maps-wide.jpg"
+        image_band: "/images/areas/skill-maps-band.jpg"
+        source: "S2S-JEPA: Predicting the Predictable at Subseasonal-to-Seasonal Timescales (arXiv:2610.03106), Fig. 2, panels a to d"
+        credit: "S2S-JEPA, arXiv (2026)"
+        description: "We combine physics and machine learning for weather and climate: subseasonal-to-seasonal forecasts, hybrid climate models with physical constraints, and data assimilation."
+      - id: dynamical-systems
+        title: "Dynamical Systems Theory"
+        image: "/images/areas/lorenz.jpg"
+        image_wide: "/images/areas/lorenz-wide.jpg"
+        image_band: "/images/areas/lorenz-band.jpg"
+        source: "Time-lagged recurrence: A data-driven method to estimate the predictability of dynamical systems (PNAS, 2025), Fig. 2C: the Lorenz attractor coloured by the recurrence index, with its colour bar"
+        credit: "Time-lagged recurrence, PNAS (2025)"
+        description: "We develop methods from dynamical systems and extreme value theory to estimate the predictability of complex systems such as extreme weather and turbulence."
+      - id: computational-engineering
+        title: "Computational Engineering"
+        image: "/images/areas/road-car.jpg"
+        image_wide: "/images/areas/road-car-wide.jpg"
+        image_band: "/images/areas/road-car-band.jpg"
+        source: "Industry-Relevant Implicit Large-Eddy Simulation of a High-Performance Road Car via Spectral/hp Element Methods (SIAM Review, 2021); still from the lab's video of that simulation; the wake fades out on the right, where it leaves the frame of the still. The paper was featured on the cover of SIAM Review 63(4), December 2021"
+        credit: "Implicit LES of a road car, SIAM Review (2021). On the cover of the December 2021 issue."
+        description: "We work on high-order spectral element methods for fluid flow, modal decompositions such as SPOD and reduced-order models, and on the physics of embodied intelligence in soft and underwater robots."
+      - id: explainable-ai
+        title: "Explainable AI"
+        image: "/images/areas/ecg.jpg"
+        image_wide: "/images/areas/ecg-wide.jpg"
+        image_band: "/images/areas/ecg-band.jpg"
+        source: "Evaluation of post-hoc interpretability methods in time-series classification (Nature Machine Intelligence, 2023), Fig. 1, panel d: relevance on two ECG leads"
+        credit: "Post-hoc interpretability in time series, Nature Machine Intelligence (2023)"
+        description: "We test how reliable interpretability methods are, build models that explain their own predictions, and use explanations to learn about the system being modelled."
+      - id: language-models
+        title: "Language Models"
+        image: "/images/areas/model.png"
+        image_wide: "/images/areas/model-wide.png"
+        image_band: "/images/areas/model-band.png"
+        source: "OmniSapiens: A Foundation Model for Social Behavior Processing via Heterogeneity-Aware Relative Policy Optimization (arXiv:2602.10635), Fig. 1, the model panel, drawn again as boxes and arrows"
+        credit: "OmniSapiens, arXiv (2026)"
+        description: "We build and evaluate language models for corporate sustainability analysis, public response to extreme weather and human social behaviour, and study how to interpret their reasoning."
+
+papers:
+  - title: "ATEMPO: Amortized Transfer Entropy Model Per-lag Over-Time"
+    area: [explainable-ai]
+  - title: "S2S-JEPA: Predicting the Predictable at Subseasonal-to-Seasonal Timescales"
+    area: [physics-ai, dynamical-systems]
+  - title: "When Does Text Inform? Benchmarking Information-Theoretic Metrics for Multimodal Time-Series Forecasting"
+    area: [language-models]
+  - title: "A Practical Guide to Interpretability Metrics for Chain of Thought Reasoning"
+    area: [language-models, explainable-ai]
+  - title: "Language models for environmental, social, and governance analysis: A review"
+    area: [language-models]
+  - title: "A hybrid two-level MCMC framework to accelerate posterior mean estimation with deep learning surrogates for bayesian inverse problems"
+    area: [computational-engineering]
+  - title: "Explainable AI: Learning from the Learners"
+    area: [explainable-ai]
+  - title: "Intelligence is Physical: Energy, Information, & a Thermodynamically Grounded Theory of Minds & Machines"
+    area: [computational-engineering]
+  - title: "AI reshaping financial modeling"
+    area: [explainable-ai]
+  - title: "A comprehensive review on financial explainable AI"
+    area: [explainable-ai]
+  - title: "Tell me why: Visual foundation models as self-explainable classifiers"
+    area: [explainable-ai]
+  - title: "The Curious Case Of A NACA 0012 Airfoil: Are We Learning Something New?"
+    area: [computational-engineering]
+  - title: "AI Adoption Phases in Business Intelligence: From Outsourcing to Human-Centered Systems"
+    area: [explainable-ai]
+  - title: "Unlocking massively parallel spectral proper orthogonal decompositions in the PySPOD package"
+    area: [computational-engineering]
+  - title: "Understanding Public Perception Towards Weather Disasters Through the Lens of Metaphor."
+    area: [language-models]
+  - title: "ClimaMeter: contextualizing extreme weather in a changing climate"
+    area: [dynamical-systems]
+  - title: "Similarities and Differences Between Natural and Simulated Slow Earthquakes"
+    area: [dynamical-systems]
+  - title: "Neurosymbolic AI for mining public opinions about wildfires"
+    area: [language-models]
+  - title: "Non-intrusive reduced order models for the accurate prediction of bifurcating phenomena in compressible fluid dynamics"
+    area: [computational-engineering]
+  - title: "Explain the Black Box for the Sake of Science: the Scientific Method in the Era of Generative Artificial Intelligence"
+    area: [explainable-ai]
+  - title: "ProtoS-ViT: Visual foundation models for sparse self-explainable classifications"
+    area: [explainable-ai]
+  - title: "Artificial muscles for underwater soft robots: materials and their interactions"
+    area: [computational-engineering]
+  - title: "Fully-discrete spatial eigenanalysis of discontinuous spectral element methods: Insights into well-resolved and under-resolved vortical flows"
+    area: [computational-engineering]
+  - title: "Online data-driven changepoint detection for high-dimensional dynamical systems"
+    area: [dynamical-systems]
+  - title: "Evaluation of post-hoc interpretability methods in time-series classification"
+    area: [explainable-ai]
+  - title: "Deterministic and stochastic chaos characterize laboratory earthquakes"
+    area: [dynamical-systems]
+  - title: "Spectral/hp element methods' linear mechanism of (apparent) energy transfer in Fourier space: Insights into dispersion analysis for implicit LES"
+    area: [computational-engineering]
+  - title: "Reduced order modeling for spectral element methods: current developments in Nektar++ and further perspectives"
+    area: [computational-engineering]
+  - title: "Neural-network learning of SPOD latent dynamics"
+    area: [computational-engineering]
+  - title: "A concise guide to modelling the physics of embodied intelligence in soft robotics"
+    area: [computational-engineering]
+  - title: "Efficient high-dimensional variational data assimilation with machine-learned reduced-order models"
+    area: [physics-ai, computational-engineering]
+  - title: "PyParSVD: A streaming, distributed and randomized singular-value-decomposition library"
+    area: [computational-engineering]
+  - title: "Industry-Relevant Implicit Large-Eddy Simulation of a High-Performance Road Car via Spectral/hp Element Methods"
+    area: [computational-engineering]
+  - title: "PySPOD: a python package for spectral proper orthogonal decomposition (SPOD)"
+    area: [computational-engineering]
+  - title: "Viscous diffusion effects in the eigenanalysis of (hybridisable) DG methods"
+    area: [computational-engineering]
+  - title: "A fast multi-resolution lattice Green's function method for elliptic difference equations"
+    area: [computational-engineering]
+  - title: "Nektar++: Enhancing the capability and application of high-fidelity spectral/hp element methods"
+    area: [computational-engineering]
+  - title: "Hierarchy of extreme-event predictability in turbulence revealed by machine learning"
+    area: [dynamical-systems]
+  - title: "Explainable Natural Language Processing for Corporate Sustainability Analysis"
+    area: [language-models, explainable-ai]
+  - title: "FinXABSA: Explainable Finance through Aspect-Based Sentiment Analysis"
+    area: [language-models, explainable-ai]
+  - title: "Towards Robust ESG Analysis Against Greenwashing Risks: Aspect-Action Analysis with Cross-Category Generalization"
+    area: [language-models]
+  - title: "ESGSenticNet: A neurosymbolic knowledge base for corporate sustainability analysis"
+    area: [language-models]
+  - title: "Sentiment Analysis on Climate Change for Sustainable Investment"
+    area: [language-models]
+  - title: "ClimaEmpact: domain-aligned small language models and datasets for extreme weather analytics"
+    area: [physics-ai, language-models]
+  - title: "Human Behavior Atlas: Benchmarking Unified Psychological and Social Behavior Understanding"
+    area: [language-models]
+  - title: "Leveraging LLMs for Top-Down Sector Allocation In Automated Trading"
+    area: [language-models]
+  - title: "OmniSapiens: A Foundation Model for Social Behavior Processing via Heterogeneity-Aware Relative Policy Optimization"
+    area: [language-models]
+  - title: "Enhancing Language Models for Robust Greenwashing Detection"
+    area: [language-models]
+  - title: "Indo-Pacific regional extremes aggravated by changes in tropical weather patterns"
+    area: [dynamical-systems]
+  - title: "Time-lagged recurrence: A data-driven method to estimate the predictability of dynamical systems"
+    area: [dynamical-systems]
+  - title: "Spatio-temporal dynamical indices for complex systems"
+    area: [dynamical-systems]
+  - title: "El Niño and droughts in Southeast Asia: A stochastic-chaotic modeling approach"
+    area: [dynamical-systems]
+  - title: "Advancing the understanding of extreme events through the lens of dynamical system theory"
+    area: [dynamical-systems]
+  - title: "XAI4Extremes: An explainable AI framework for understanding extreme-weather precursors"
+    area: [physics-ai, explainable-ai]
+  - title: "Dynamical errors in machine learning forecasts"
+    area: [physics-ai, dynamical-systems]
+  - title: "Revisiting the robustness of post-hoc interpretability methods"
+    area: [explainable-ai]
+  - title: "XAI4Extremes: An interpretable machine learning framework for understanding extreme-weather precursors under climate change"
+    area: [physics-ai, explainable-ai]
+  - title: "Explainability matters: The effect of liability rules on the healthcare sector"
+    area: [explainable-ai]
+  - title: "eXIAA: eXplainable Injections for Adversarial Attack"
+    area: [explainable-ai]
+  - title: "Data-driven classification of structural nonlinearities using interpretable deep learning on time series"
+    area: [explainable-ai]
+  - title: "XAI4Science: From Understanding Model Behavior to Discovering New Scientific Knowledge"
+    area: [explainable-ai]
+  - title: "CondensNet: enabling stable long-term climate simulations via hybrid deep learning models with adaptive physical constraints"
+    area: [physics-ai, computational-engineering]
+
+  # No area yet: shown under "All" only.
+  - title: "AI4X Roadmap: Artificial Intelligence for the advancement of scientific pursuit and its future directions"

@@ -1,0 +1,20 @@
+{{/* Wide photograph under the page title, from `featured_image`, `featured_image_2` ... `featured_image_12`.
+     Several photographs get numbered buttons. The home banner image, which every page inherits, is left out. */}}
+{{ $imgs := slice }}
+{{ with .Params.featured_image }}{{ if not (strings.HasPrefix . "/main.001/") }}{{ $imgs = $imgs | append . }}{{ end }}{{ end }}
+{{ range seq 2 12 }}{{ with index $.Params (printf "featured_image_%d" .) }}{{ $imgs = $imgs | append . }}{{ end }}{{ end }}
+{{ if $imgs }}
+<figure class="wrap lead-image" data-scenes>
+  <div class="lead-crop">
+    {{ range $i, $src := $imgs }}<img{{ if eq $i 0 }} class="active"{{ else }} loading="lazy"{{ end }} src="{{ $src }}" alt="">{{ end }}
+  </div>
+  {{ if gt (len $imgs) 1 }}
+  <figcaption>
+    <span></span>
+    <span class="timestamps" role="group" aria-label="Photographs">
+      {{ range $i, $src := $imgs }}<button type="button" aria-label="Photograph {{ add $i 1 }}" aria-pressed="{{ if eq $i 0 }}true{{ else }}false{{ end }}">{{ add $i 1 }}</button>{{ end }}
+    </span>
+  </figcaption>
+  {{ end }}
+</figure>
+{{ end }}

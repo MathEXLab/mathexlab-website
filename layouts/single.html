@@ -1,0 +1,7 @@
+{{/* Default for a page that names no `layout` of its own: the title block, then the Markdown body. */}}
+{{ define "main" }}
+{{ partial "page-head.html" . }}
+<div class="wrap">
+  {{ with .Content }}<section class="md-row">{{ . }}</section>{{ end }}
+</div>
+{{ end }}

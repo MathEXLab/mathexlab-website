@@ -1,0 +1,9 @@
+{{/* A list of {heading, content} blocks. `content` is a paragraph or a list of points. */}}
+{{ range . }}
+  {{ with .heading }}<h4>{{ . }}</h4>{{ end }}
+  {{ if reflect.IsSlice .content }}
+    <ul class="bullets">{{ range .content }}<li>{{ . | markdownify }}</li>{{ end }}</ul>
+  {{ else }}
+    {{ with .content }}<p>{{ . | markdownify }}</p>{{ end }}
+  {{ end }}
+{{ end }}

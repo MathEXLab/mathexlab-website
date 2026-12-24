@@ -1,43 +1,11 @@
 {{ define "main" }}
+{{ partial "page-head.html" . }}
+{{ partial "lead-figure.html" . }}
+<div class="wrap">
+  {{/* The entries under `sections` in the front matter are the featured publications. They are not
+       shown on the site at present. */}}
 
-<main class="page-shell">
-
-  {{ partial "mini-highlights.html" . }}
-
-  {{ range .Params.sections }}
-    <section id="{{ .id }}" class="content-section">
-
-      <h2 class="section-title">{{ .title }}</h2>
-
-      <div class="publication-list">
-        {{ range .projects }}
-          <article id="{{ .id }}" class="publication-card">
-
-            <h3 class="project-title">{{ .title }}</h3>
-
-            {{ with .summary }}
-              <p>{{ . }}</p>
-            {{ end }}
-
-            {{ with .link }}
-              <p>
-                <a href="{{ . }}" target="_blank" rel="noopener" class="link dim">
-                  View publication →
-                </a>
-              </p>
-            {{ end }}
-
-          </article>
-        {{ end }}
-      </div>
-
-    </section>
-  {{ end }}
-
-  <section class="mt5">
-    {{ .Content }}
-  </section>
-
-</main>
-
+  {{/* The Markdown body: a heading, then the full list from static/scholar/. */}}
+  {{ with .Content }}<section class="md-row">{{ . }}</section>{{ end }}
+</div>
 {{ end }}

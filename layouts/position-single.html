@@ -1,24 +1,27 @@
 {{ define "main" }}
-
-<main class="page-shell">
-  <section class="content-section">
-    {{ $project := dict
-      "id"            .Params.id
-      "title"         .Title
-      "status"        .Params.status
-      "summary"       .Params.summary
-      "description"   .Params.details
-      "link"          .Params.link
-      "poster"        .Params.poster
-      "video"         .Params.video
-      "publications"  .Params.publications
-      "sponsors"      .Params.sponsors
-      "collaborators" .Params.collaborators
-      "people"        .Params.people
-      "menu"          .Params.menu  
-    }}
-    {{ partial "project-card.html" $project }}
-  </section>
-</main>
-
+{{ partial "page-head.html" . }}
+<div class="wrap">
+  {{/* Each block of `details` is a row: its heading on the left, its text on the right. */}}
+  {{ range .Params.details }}
+    <section class="row">
+      <h2>{{ .heading | default "Overview" }}</h2>
+      <div>
+        {{ if reflect.IsSlice .content }}
+          <ul class="bullets">{{ range .content }}<li>{{ . | markdownify }}</li>{{ end }}</ul>
+        {{ else }}
+          {{ with .content }}<p>{{ . | markdownify }}</p>{{ end }}
+        {{ end }}
+      </div>
+    </section>
+  {{ end }}
+  {{ with .Params.publications }}
+    <section class="row"><h2>Publications</h2><ul class="refs plain">{{ range . }}<li>{{ . | markdownify }}</li>{{ end }}</ul></section>
+  {{ end }}
+  {{ with .Params.sponsors }}<section class="row"><h2>Sponsors</h2>{{ partial "logo-grid.html" . }}</section>{{ end }}
+  {{ with .Params.collaborators }}<section class="row"><h2>Collaborators</h2>{{ partial "logo-grid.html" . }}</section>{{ end }}
+  {{ with .Params.people }}<section class="row"><h2>People</h2>{{ partial "people-grid.html" . }}</section>{{ end }}
+  {{ with .Params.link }}
+    <section class="row"><h2>Announcement</h2><p><a href="{{ . }}" target="_blank" rel="noopener noreferrer">View on LinkedIn</a></p></section>
+  {{ end }}
+</div>
 {{ end }}

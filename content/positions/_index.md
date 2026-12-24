@@ -2,9 +2,11 @@
 title: "Positions"
 layout: "positions"
 description: "Join Us"
-menu:
-  main:
-    weight: 6
+# The positions below are shown on the Contact page. This section has no page of its own;
+# /positions/ leads to the Contact page. Each entry is kept short there: title, status, one or
+# two sentences (`role`) and the links. The details are on the page of each position.
+build:
+  render: never
 
 sections:
 
@@ -14,19 +16,12 @@ sections:
     people:
 
       - id: "research-fellows"
-        title: "Research Felows (Postdoctoral Scholars)"
+        title: "Research Fellows (Postdoctoral Scholars)"
         image: "/images/sponsors/nus.png"
         status: "Open"
         page: "/positions/research-fellows/"
 
-        role: "We are recruiting full-time Research Felows to develop hybrid physics-AI for weather and maritime applications."
-        
-        bio:
-          - "**Location:** Singapore"
-          - "**Type:** Full-time"
-          - "**Deadline:** Open until filled"
-          - "**Contract:** Initial appointment: 1-year contract, renewable."
-          - "**Compensation:** Competitive salary commensurate with qualifications and experience."
+        role: "We are recruiting full-time Research Fellows to work on mathematics and (X)AI for complex systems, in any of our research areas."
 
         links: 
           email: "mpegim@nus.edu.sg"
@@ -39,13 +34,7 @@ sections:
         featured: true
         image: "/images/sponsors/cde.png"
         page: "/positions/phd-students/"
-        role: "We are recruiting full-time PhD students to join our group at National University of Singapore."
-
-        bio:
-          - "**Location:** Singapore"
-          - "**Type:** Full-time"
-          - "**Deadline:** Open until filled"
-          - "**Potential projects:** Drive forward the fields of explainable AI (XAI) and AI4Science, work at the intersection of physics and AI, or develop AI for applications in climate science and/or NLP"
+        role: "We are recruiting full-time PhD students to work on mathematics and (X)AI for complex systems, in any of our research areas. Reach out to us before applying."
         
         links: 
           email: "mpegim@nus.edu.sg"

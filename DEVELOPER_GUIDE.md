@@ -64,13 +64,14 @@ mathexlab-website/
 │   ├── contact/
 │   ├── gallery/
 │   ├── people/
-│   ├── positions/
+│   ├── positions/        # shown on the Contact page; only the single positions have pages
 │   ├── publications/
-│   ├── research highlights/
-│   └── seminars/
+│   ├── seminars/
+│   └── software/
+├── data/             # Research areas and the area of each paper (publication_topics.yaml)
 ├── static/           # Static assets (images, CSS, etc.)
 ├── layouts/          # Custom HTML templates
-├── themes/ananke/    # Base theme (do not edit directly)
+├── themes/ananke/    # Former base theme, no longer used
 ├── scripts/          # Utility scripts (e.g. Google Scholar scraper)
 ├── public/           # Built output — do not commit
 └── hugo.toml         # Site configuration
@@ -80,7 +81,7 @@ mathexlab-website/
 
 - **Content lives in `content/`** — each section corresponds to a subfolder. Most pages are Markdown files with YAML front matter.
 - **Images and other assets go in `static/`** — they are served at the root URL (e.g. `static/images/foo.png` → `/images/foo.png`).
-- **Do not edit files in `themes/ananke/`** — override them by creating matching files under `layouts/` instead.
+- **The site uses no theme** — every template is in `layouts/`, the stylesheet is `static/css/custom.css` and the script is `static/js/site.js`. `themes/ananke/` is no longer used.
 - **Do not commit the `public/` directory** — it is the built output and is excluded by `.gitignore`.
 
 ---
@@ -141,13 +142,44 @@ Create a new Markdown file under `content/people/` following the format of exist
 
 TODO: Edit images to have coloured backgrounds
 
+### Adding an alumnus
+
+Add an entry to one of the groups of the `alumni` section of `content/people/index.md` (Former Research Fellows, Former PhD Students). Only `name` is required. The other fields are `url` (makes the name a link), `year` (year of leaving or graduating), `now` (present position), and `thesis` with `thesis_url` (title and link). A column appears once somebody has a value for it.
+
 ### Adding a publication
 
 Add an entry to the relevant file under `static/all_publications.json`, or to scrape directly from Google Scholar, run `python scripts/scrape_google_scholar.py "<GOOGLE_SCHOLAR_ID>" START_YEAR` to scrape all papers by that author from starting year or later. Publications should deduplicate if they already exist.
 
+Then give the paper its research area or areas in `data/publication_topics.yaml`, using the title exactly as it is in the JSON file. These tags drive the filter buttons on the Publications page; a paper without them appears under "All" only. The research areas themselves (their names and order) are defined at the top of the same file, together with the picture and the short description that each area has on the home page. A description is laid over the picture on hover, so keep it to about 250 characters. The pictures are figures from the lab's papers; the paper and figure are noted under `source` in the data file, with a short form under `credit` that is printed in small grey type under the name, and cut figures are kept in `static/images/areas/`. A picture is shown whole inside a white margin, in a frame three units wide and two high (wider for the last two areas). An area without a picture shows its description in the frame instead.
+
+### Adding a software package
+
+Add an entry under `packages` in `content/software/index.md` (name, summary, language, license, repo, papers). For its icon, put an SVG file in `static/images/software/` and name it under `icon`; the existing ones are 48 by 48 units, dark lines two units thick, with one element in the lab blue (`#1c02c3`) and one in the lab orange (`#f06c21`). A package without `icon` is shown without one.
+
+### Changing the picture of a research area
+
+The pictures on the home page are made as one set, so that they fit their boxes and have the same lettering. A box has one of three shapes, depending on the width of the window and the place of the area in the list, so each picture comes in three files:
+
+| Key in `data/publication_topics.yaml` | Size | Used for | Letters |
+|---|---|---|---|
+| `image` | 1200 x 760 | rows of three or two plates, and phones | 46 px |
+| `image_wide` | 1500 x 600 | the two wide plates of a last row of two, and small tablets | 36 px |
+| `image_band` | 1840 x 552 | a single plate across a whole row | 32 px |
+
+Only `image` is needed; where one of the others is missing, `image` is shown in its place, smaller.
+
+To change the five existing pictures, edit `scripts/area_pictures/make_area_pictures.py` and run it (it needs Pillow, numpy and scipy):
+
+```bash
+cd scripts/area_pictures
+python3 make_area_pictures.py --src sources --font LibreFranklin-Medium.ttf --out ../../static/images/areas
+```
+
+For a new picture made by hand, keep to the same rules: a white background, the picture centred with a small even margin, the two colours of the site (blue `#1c02c3`, orange `#f06c21`), and letters in Libre Franklin Medium at the sizes above. Give the paper it comes from under `source` and `credit`.
+
 ### Adding a position or seminar
 
-Create a new Markdown file under `content/positions/` or `content/seminars/` following existing examples.
+Create a new Markdown file under `content/positions/` or `content/seminars/` following existing examples. A new position also needs an entry in `content/positions/_index.md`, which is what the Contact page lists. Keep that entry short: title, status, one or two sentences in `role`, and the links. The details belong on the page of the position.
 
 ### Updating site configuration
 

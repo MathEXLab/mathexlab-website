@@ -1,0 +1,34 @@
+{{/* One current member: photograph, name, role and links. The biography opens in a dialog.
+     Context: a dict with `person` (the entry from the page front matter) and `id` (unique on the page). */}}
+{{ $p := .person }}{{ $id := .id }}
+<li class="member">
+  {{ with $p.image }}
+    {{ if $p.bio }}
+      <button type="button" class="portrait" data-bio="{{ $id }}" tabindex="-1" aria-hidden="true"><img src="{{ . }}" alt="" loading="lazy"></button>
+    {{ else }}
+      <span class="portrait"><img src="{{ . }}" alt="" loading="lazy"></span>
+    {{ end }}
+  {{ end }}
+  <h3>{{ $p.name }}</h3>
+  {{ with $p.role }}<p class="affiliation">{{ . }}</p>{{ end }}
+  {{ if or $p.bio $p.links }}
+    <p class="links">
+      {{ if $p.bio }}<button type="button" data-bio="{{ $id }}" aria-haspopup="dialog">Bio</button>{{ end }}
+      {{ with $p.links }}{{ partial "person-link-items.html" . }}{{ end }}
+    </p>
+  {{ end }}
+  {{ with $p.bio }}
+    <dialog class="bio" id="{{ $id }}" aria-labelledby="{{ $id }}-name">
+      <div class="bio-top"><button type="button" class="bio-close">Close</button></div>
+      <div class="bio-body">
+        {{ with $p.image }}<span class="portrait"><img src="{{ . }}" alt="" loading="lazy"></span>{{ end }}
+        <div>
+          <h2 id="{{ $id }}-name">{{ $p.name }}</h2>
+          {{ with $p.role }}<p class="affiliation">{{ . }}</p>{{ end }}
+          {{ partial "person-links.html" $p.links }}
+          <p class="bio-text">{{ . }}</p>
+        </div>
+      </div>
+    </dialog>
+  {{ end }}
+</li>
