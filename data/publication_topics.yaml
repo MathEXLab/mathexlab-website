@@ -42,7 +42,7 @@ applications:
       text: "Forecasting, predictability, and extreme events"
       icon: "/images/applications/weather-climate.svg"
     - title: "Engineering"
-      text: "Vehicle aerodynamics, soft and underwater robots, and maritime, marine, offshore and other systems"
+      text: "Vehicle aerodynamics, soft robotics, and complex systems optimization"
       icon: "/images/applications/engineering.svg"
 
 filters:
