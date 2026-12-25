@@ -106,7 +106,7 @@ def maps(W, H, F):
     return c
 
 
-# ---- Dynamical Systems Theory: the Lorenz attractor of the TLR paper, Fig. 2C ---------------------
+# ---- Nonlinear Dynamics: the Lorenz attractor of the TLR paper, Fig. 2C ---------------------
 def lorenz_source():
     t = Image.open(SRC / 'lorenz-source.png').convert('RGB')
     a = np.asarray(t).astype(int); L = a.mean(2); sat = a.max(2) - a.min(2)

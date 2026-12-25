@@ -52,6 +52,18 @@
             {{/* All plates have the same box (see ".areas" in the stylesheet): three by two, and wider
                  only between 30rem and 47rem, where there is one plate in a row. The "-wide" picture
                  is for that width. */}}
+            {{/* The highlighted card: the applications that drive the methods in the other cards. */}}
+            {{ with hugo.Data.publication_topics.applications }}
+              <li class="applications">
+                <div>
+                  <h3>{{ .title }}</h3>
+                  <p>{{ .text }}</p>
+                  <ul>
+                    {{ range .focus }}<li><strong>{{ .title }}</strong>{{ with .text }}<span>{{ . }}</span>{{ end }}</li>{{ end }}
+                  </ul>
+                </div>
+              </li>
+            {{ end }}
             {{ range $a := .options }}
               <li{{ if not .image }} class="no-picture"{{ end }}>
                 {{ $id := .id }}

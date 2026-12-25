@@ -31,6 +31,17 @@
 #
 # The tags below are a first pass made from the titles. Please correct them.
 
+# `applications` is the highlighted card, first among the research areas on the home page: what
+# the methods in the other cards are for. It is not a filter of the publication list.
+applications:
+  title: "Applications"
+  text: "Our methods are driven by applications that matter to society and industry. Our main focus today:"
+  focus:
+    - title: "Weather and climate"
+      text: "Forecasts, extreme events and climate models"
+    - title: "Engineering"
+      text: "Aerodynamics, structures and soft robots"
+
 filters:
   - id: area
     title: "Research area"
@@ -44,7 +55,7 @@ filters:
         credit: "S2S-JEPA, arXiv (2026)"
         description: "We combine physics and machine learning for weather and climate: subseasonal-to-seasonal forecasts, hybrid climate models with physical constraints, and data assimilation."
       - id: dynamical-systems
-        title: "Dynamical Systems Theory"
+        title: "Nonlinear Dynamics"
         image: "/images/areas/lorenz.jpg"
         image_wide: "/images/areas/lorenz-wide.jpg"
         image_band: "/images/areas/lorenz-band.jpg"
