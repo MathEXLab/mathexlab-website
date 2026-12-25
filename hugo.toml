@@ -1,5 +1,6 @@
 baseURL = "https://www.mathexlab.com/"
-languageCode = 'en-us'
+# Called languageCode before Hugo 0.158. Older versions ignore this line and use "en".
+locale = 'en-us'
 title = 'MathEXLab'
 # The site no longer uses a theme: every template is in layouts/ and the stylesheet is static/css/custom.css.
 disableKinds = ['taxonomy', 'term']
