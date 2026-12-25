@@ -14,7 +14,7 @@ sections:
   - id: "what-we-do"
     title: "What We Do"
     intro:
-      - "We develop mathematics and (X)AI for complex systems: systems with many interacting parts, such as the weather, turbulent flows, soft robots and human language. We work on predicting how these systems behave, on estimating how far ahead they can be predicted, and on explaining what AI models learn about them."
+      - "We develop mathematics and (X)AI for complex systems: Systems with many interacting parts, such as the weather, turbulent flows, soft robots and human language. We work on predicting how these systems behave, on estimating how far ahead they can be predicted, and on explaining what AI models learn about them."
       - "Mathematics is the language that connects these problems. As Galileo Galilei wrote of the universe in Il Saggiatore (1623), ‘It is written in the language of mathematics’."
       - "We publish the code behind our papers at [github.com/MathEXLab](https://github.com/MathEXLab)."
 

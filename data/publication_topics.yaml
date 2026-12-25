@@ -56,7 +56,7 @@ filters:
         image_band: "/images/areas/skill-maps-band.jpg"
         source: "S2S-JEPA: Predicting the Predictable at Subseasonal-to-Seasonal Timescales (arXiv:2610.03106), Fig. 2, panels a to d"
         credit: "S2S-JEPA, arXiv (2026)"
-        description: "We combine physics and machine learning for weather and climate: subseasonal-to-seasonal forecasts, hybrid climate models with physical constraints, and data assimilation."
+        description: "We combine physics and machine learning for weather and climate: Subseasonal-to-seasonal forecasts, hybrid climate models with physical constraints, and data assimilation."
       - id: dynamical-systems
         title: "Nonlinear Dynamics"
         image: "/images/areas/lorenz.jpg"
@@ -137,7 +137,7 @@ papers:
     area: [computational-engineering]
   - title: "Understanding Public Perception Towards Weather Disasters Through the Lens of Metaphor."
     area: [language-models]
-  - title: "ClimaMeter: contextualizing extreme weather in a changing climate"
+  - title: "ClimaMeter: Contextualizing extreme weather in a changing climate"
     area: [dynamical-systems]
   - title: "Similarities and Differences Between Natural and Simulated Slow Earthquakes"
     area: [dynamical-systems]
@@ -145,11 +145,11 @@ papers:
     area: [language-models]
   - title: "Non-intrusive reduced order models for the accurate prediction of bifurcating phenomena in compressible fluid dynamics"
     area: [computational-engineering]
-  - title: "Explain the Black Box for the Sake of Science: the Scientific Method in the Era of Generative Artificial Intelligence"
+  - title: "Explain the Black Box for the Sake of Science: The Scientific Method in the Era of Generative Artificial Intelligence"
     area: [explainable-ai]
   - title: "ProtoS-ViT: Visual foundation models for sparse self-explainable classifications"
     area: [explainable-ai]
-  - title: "Artificial muscles for underwater soft robots: materials and their interactions"
+  - title: "Artificial muscles for underwater soft robots: Materials and their interactions"
     area: [computational-engineering]
   - title: "Fully-discrete spatial eigenanalysis of discontinuous spectral element methods: Insights into well-resolved and under-resolved vortical flows"
     area: [computational-engineering]
@@ -161,7 +161,7 @@ papers:
     area: [dynamical-systems]
   - title: "Spectral/hp element methods' linear mechanism of (apparent) energy transfer in Fourier space: Insights into dispersion analysis for implicit LES"
     area: [computational-engineering]
-  - title: "Reduced order modeling for spectral element methods: current developments in Nektar++ and further perspectives"
+  - title: "Reduced order modeling for spectral element methods: Current developments in Nektar++ and further perspectives"
     area: [computational-engineering]
   - title: "Neural-network learning of SPOD latent dynamics"
     area: [computational-engineering]
@@ -173,7 +173,7 @@ papers:
     area: [computational-engineering]
   - title: "Industry-Relevant Implicit Large-Eddy Simulation of a High-Performance Road Car via Spectral/hp Element Methods"
     area: [computational-engineering]
-  - title: "PySPOD: a python package for spectral proper orthogonal decomposition (SPOD)"
+  - title: "PySPOD: A python package for spectral proper orthogonal decomposition (SPOD)"
     area: [computational-engineering]
   - title: "Viscous diffusion effects in the eigenanalysis of (hybridisable) DG methods"
     area: [computational-engineering]
@@ -193,7 +193,7 @@ papers:
     area: [language-models]
   - title: "Sentiment Analysis on Climate Change for Sustainable Investment"
     area: [language-models]
-  - title: "ClimaEmpact: domain-aligned small language models and datasets for extreme weather analytics"
+  - title: "ClimaEmpact: Domain-aligned small language models and datasets for extreme weather analytics"
     area: [physics-ai, language-models]
   - title: "Human Behavior Atlas: Benchmarking Unified Psychological and Social Behavior Understanding"
     area: [language-models]
@@ -229,7 +229,7 @@ papers:
     area: [explainable-ai]
   - title: "XAI4Science: From Understanding Model Behavior to Discovering New Scientific Knowledge"
     area: [explainable-ai]
-  - title: "CondensNet: enabling stable long-term climate simulations via hybrid deep learning models with adaptive physical constraints"
+  - title: "CondensNet: Enabling stable long-term climate simulations via hybrid deep learning models with adaptive physical constraints"
     area: [physics-ai, computational-engineering]
 
   # No area yet: shown under "All" only.
