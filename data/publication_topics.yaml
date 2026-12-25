@@ -36,7 +36,7 @@
 # publication list.
 applications:
   title: "Applications"
-  text: "We develop these methods for problems that matter to society and industry. Our main focus at present:"
+  text: "We develop these methods for problems that matter to society and industry. Current main focus:"
   focus:
     - title: "Weather and climate"
       text: "Forecasting, predictability, and extreme events"
