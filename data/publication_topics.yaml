@@ -42,7 +42,7 @@ applications:
       text: "Forecasting, predictability, and extreme events"
       icon: "/images/applications/weather-climate.svg"
     - title: "Engineering"
-      text: "Vehicle aerodynamics, soft and underwater robots"
+      text: "Vehicle aerodynamics, soft and underwater robots, and maritime, marine, offshore and other systems"
       icon: "/images/applications/engineering.svg"
 
 filters:
@@ -72,7 +72,7 @@ filters:
         image_band: "/images/areas/road-car-band.jpg"
         source: "Industry-Relevant Implicit Large-Eddy Simulation of a High-Performance Road Car via Spectral/hp Element Methods (SIAM Review, 2021); still from the lab's video of that simulation; the wake fades out on the right, where it leaves the frame of the still. The paper was featured on the cover of SIAM Review 63(4), December 2021"
         credit: "Implicit LES of a road car, SIAM Review (2021). On the cover of the December 2021 issue."
-        description: "We work on high-order spectral element methods for fluid flow, modal decompositions such as SPOD and reduced-order models, and on the physics of embodied intelligence in soft and underwater robots."
+        description: "We work on high-order spectral element methods for fluid flow, multiphysics coupling and optimization, modal decompositions such as SPOD and reduced-order models, and the physics of embodied intelligence in soft and underwater robots."
       - id: explainable-ai
         title: "Explainable AI"
         image: "/images/areas/autoencoder.png"
