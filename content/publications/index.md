@@ -15,7 +15,7 @@ sections:
     projects:
 
       - id: " condensnet"
-        title: "CondensNet: enabling stable long-term climate simulations via hybrid deep learning models with adaptive physical constraints"
+        title: "CondensNet: Enabling stable long-term climate simulations via hybrid deep learning models with adaptive physical constraints"
         featured: true
         poster: "/images/projects/condensnet.png"
         summary: "Deep learning is increasingly being used to emulate cloud and convection processes in climate models, offering a faster alternative to computationally intensive cloud-resolving simulations. However, because these processes unfold at kilometre scales or smaller — far below the resolution of global climate models — hybrid AI–physics approaches often become unstable when run over long time horizons. Researchers from the National University of Singapore (NUS)’s College of Design and Engineering (CDE), in collaboration with Tsinghua University, NVIDIA and the Centre for Climate Research Singapore, have traced a key instability to a moisture imbalance during condensation. They developed CondensNet, an adaptive, physics-constrained neural-network that can correct physically inconsistent behaviour. Integrated into a global climate model, it enables stable, accurate long-term simulations while running far faster than cloud-resolving approaches."

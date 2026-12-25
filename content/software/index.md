@@ -16,7 +16,7 @@ packages:
     license: "MIT License"
     repo: "https://github.com/MathEXLab/PySPOD"
     papers:
-      - title: "PySPOD: a python package for spectral proper orthogonal decomposition (SPOD)"
+      - title: "PySPOD: A python package for spectral proper orthogonal decomposition (SPOD)"
         url: "https://joss.theoj.org/papers/10.21105/joss.02862.pdf"
       - title: "Unlocking massively parallel spectral proper orthogonal decompositions in the PySPOD package"
         url: "https://www.sciencedirect.com/science/article/abs/pii/S0010465524001693"
@@ -46,7 +46,7 @@ packages:
     license: "GNU General Public License v3.0"
     repo: "https://github.com/MathEXLab/PCNN-GCM"
     papers:
-      - title: "CondensNet: enabling stable long-term climate simulations via hybrid deep learning models with adaptive physical constraints"
+      - title: "CondensNet: Enabling stable long-term climate simulations via hybrid deep learning models with adaptive physical constraints"
         url: "https://www.nature.com/articles/s41612-025-01269-5"
 
   - name: "DAW"

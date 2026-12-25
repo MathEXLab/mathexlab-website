@@ -134,7 +134,7 @@ sections:
         date: "17 April 2025"
         speaker_image: "/images/seminars/seminars_image/ext_3_peter_duben.jpg"
         poster: "/images/seminars/duben-2025-04-17.png"
-        summary: "This seminar traced three major shifts in Earth system modelling: steady improvements from better observations and compute, the move to kilometre-scale simulation on modern supercomputers, and the emergence of machine-learned weather models. The talk also discussed current challenges and the growing role of foundation models in physically grounded weather and climate prediction."
+        summary: "This seminar traced three major shifts in Earth system modelling: Steady improvements from better observations and compute, the move to kilometre-scale simulation on modern supercomputers, and the emergence of machine-learned weather models. The talk also discussed current challenges and the growing role of foundation models in physically grounded weather and climate prediction."
         description:
           - heading: "Seminar Details"
             content:

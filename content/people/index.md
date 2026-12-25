@@ -133,7 +133,7 @@ sections:
         scholar: "https://scholar.google.com/citations?hl=en&user=fMPgRDMAAAAJ"
         researchgate: "https://www.researchgate.net/scientific-contributions/Keane-Ong-2273372624"
         github: "https://github.com/keanepotato"
-      bio: "Keane Ong is a PhD candidate at the National University of Singapore, advised by Gianmarco Mengaldo (NUS), Erik Cambria (NTU), and Paul Liang (MIT). His research focuses on socially intelligent AI: systems that can understand, reason about, and respond to human behaviors, intentions, and social signals in a grounded and explainable manner. He works on benchmarks, learning methods, and multimodal foundation models, and studies climate and finance as real-world test beds for narrative understanding and strategic communication."
+      bio: "Keane Ong is a PhD candidate at the National University of Singapore, advised by Gianmarco Mengaldo (NUS), Erik Cambria (NTU), and Paul Liang (MIT). His research focuses on socially intelligent AI: Systems that can understand, reason about, and respond to human behaviors, intentions, and social signals in a grounded and explainable manner. He works on benchmarks, learning methods, and multimodal foundation models, and studies climate and finance as real-world test beds for narrative understanding and strategic communication."
 
     - name: "Leonardo PESCE"
       role: "PhD Student"

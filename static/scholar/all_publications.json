@@ -195,7 +195,7 @@
       "url": "https://sentic.net/public-perception-towards-weather-disasters.pdf"
     },
     {
-      "title": "ClimaMeter: contextualizing extreme weather in a changing climate",
+      "title": "ClimaMeter: Contextualizing extreme weather in a changing climate",
       "authors": "Davide Faranda, Gabriele Messori, Erika Coppola, Tommaso Alberti, Mathieu Vrac, Flavio Pons, Pascal Yiou, Marion Saint Lu, Andreia NS Hisi, Patrick Brockmann, Stavros Dafis, Gianmarco Mengaldo, Robert Vautard",
       "venue": "Weather and Climate Dynamics",
       "year": 2024,
@@ -227,7 +227,7 @@
       "url": "https://www.sciencedirect.com/science/article/abs/pii/S0045793024001397"
     },
     {
-      "title": "Explain the Black Box for the Sake of Science: the Scientific Method in the Era of Generative Artificial Intelligence",
+      "title": "Explain the Black Box for the Sake of Science: The Scientific Method in the Era of Generative Artificial Intelligence",
       "authors": "Gianmarco Mengaldo",
       "venue": "arXiv preprint arXiv:2406.10557",
       "year": 2024,
@@ -243,7 +243,7 @@
       "url": "https://arxiv.org/abs/2406.10025"
     },
     {
-      "title": "Artificial muscles for underwater soft robots: materials and their interactions",
+      "title": "Artificial muscles for underwater soft robots: Materials and their interactions",
       "authors": "Yu Jun Tan, Gianmarco Mengaldo, Cecilia Laschi",
       "venue": "Annual Review of Condensed Matter Physics",
       "year": 2024,
@@ -291,7 +291,7 @@
       "url": "https://www.sciencedirect.com/science/article/abs/pii/S0021999122006763"
     },
     {
-      "title": "Reduced order modeling for spectral element methods: current developments in Nektar++ and further perspectives",
+      "title": "Reduced order modeling for spectral element methods: Current developments in Nektar++ and further perspectives",
       "authors": "Martin W Hess, Andrea Lario, Gianmarco Mengaldo, Gianluigi Rozza",
       "venue": "Spectral and High Order Methods for Partial Differential Equations ICOSAHOM 2020+ 1: Selected Papers from the ICOSAHOM Conference, Vienna, Austria, July 12-16, 2021",
       "year": 2022,
@@ -339,7 +339,7 @@
       "url": "https://epubs.siam.org/doi/abs/10.1137/20M1345359"
     },
     {
-      "title": "PySPOD: a python package for spectral proper orthogonal decomposition (SPOD)",
+      "title": "PySPOD: A python package for spectral proper orthogonal decomposition (SPOD)",
       "authors": "Gianmarco Mengaldo, Romit Maulik",
       "venue": "Journal of Open Source Software",
       "year": 2021,
@@ -419,7 +419,7 @@
       "url": "https://ieeexplore.ieee.org/abstract/document/10917790/"
     },
     {
-      "title": "ClimaEmpact: domain-aligned small language models and datasets for extreme weather analytics",
+      "title": "ClimaEmpact: Domain-aligned small language models and datasets for extreme weather analytics",
       "authors": "Deeksha Varshney, Keane Ong, Rui Mao, Erik Cambria, Gianmarco Mengaldo",
       "venue": "arXiv preprint arXiv:2504.19066",
       "year": 2025,
@@ -560,7 +560,7 @@
       "url": "https://openreview.net/forum?id=PwoXoEM6e3"
     },
     {
-      "title": "CondensNet: enabling stable long-term climate simulations via hybrid deep learning models with adaptive physical constraints",
+      "title": "CondensNet: Enabling stable long-term climate simulations via hybrid deep learning models with adaptive physical constraints",
       "authors": "Xin Wang, Jianda Chen, Juntao Yang, Jeff Adie, Simon See, Kalli Furtado, Chen Chen, Troy Arcomano, Romit Maulik, Wei Xue, Gianmarco Mengaldo",
       "venue": "npj Climate and Atmospheric Science",
       "year": 2026,
