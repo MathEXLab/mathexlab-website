@@ -1,10 +1,12 @@
 <!DOCTYPE html>
-<html lang="{{ site.Language.LanguageCode | default "en" }}">
+{{/* The language of the site, from hugo.toml. Hugo 0.158 gave it a new name; see partials/lede.html. */ -}}
+{{ $lang := "" }}{{ if ge hugo.Version "0.158.0" }}{{ $lang = site.Language.Locale }}{{ else }}{{ $lang = site.Language.LanguageCode }}{{ end -}}
+<html lang="{{ $lang | default "en" }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ .Title }} | {{ site.Title }}</title>
-  <meta name="description" content="{{ .Params.description | default site.Params.description }}">
+  <meta name="description" content="{{ .Description | default site.Params.description }}">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#000000">
   <link rel="canonical" href="{{ .Permalink }}">

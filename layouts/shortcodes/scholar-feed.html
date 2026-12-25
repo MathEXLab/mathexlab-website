@@ -9,7 +9,7 @@
      Parameter: user (the name of the JSON file, default all_publications). */}}
 {{ $user := .Get "user" | default "all_publications" }}
 {{ $data := readFile (printf "static/scholar/%s.json" $user) | transform.Unmarshal }}
-{{ $topics := site.Data.publication_topics }}
+{{ $topics := hugo.Data.publication_topics }}
 
 {{/* A tag is written "row:option", for example "area:ai-for-science". */}}
 {{ $labels := dict }}

@@ -24,7 +24,7 @@
     {{ end }}
     <div>
       <h1 id="title">{{ .Title }}</h1>
-      {{ with .Params.description }}<p class="intro">{{ . }}</p>{{ end }}
+      {{ with .Description }}<p class="intro">{{ . }}</p>{{ end }}
       {{ with $pi }}
         <p class="hero-who"><strong>{{ .name }}</strong>, {{ .role }}<br>
           Department of Mechanical Engineering · College of Design and Engineering · National University of Singapore</p>
@@ -49,7 +49,7 @@
        description of an area is laid over its picture on hover; see ".areas" in the stylesheet. */}}
   {{ with site.GetPage "/publications" }}
     {{ $list := .RelPermalink }}
-    {{ range site.Data.publication_topics.filters }}
+    {{ range hugo.Data.publication_topics.filters }}
       {{ if eq .id "area" }}
         <section class="row wide" id="research-areas">
           <h2>Research areas</h2>

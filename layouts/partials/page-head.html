@@ -9,6 +9,6 @@
     {{ end }}
   {{ end }}
   <h1>{{ .Title }}</h1>
-  {{ with (.Params.description | default .Params.summary) }}<p class="lede">{{ . }}</p>{{ end }}
+  {{ with partial "lede.html" . }}<p class="lede">{{ . }}</p>{{ end }}
   {{ with .Params.status }}<p class="status">{{ . }}</p>{{ end }}
 </header>
