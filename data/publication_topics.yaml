@@ -77,6 +77,22 @@ filters:
         description: "We build and evaluate language models for corporate sustainability analysis, public response to extreme weather and human social behaviour, and study how to interpret their reasoning."
 
 papers:
+  - title: "Reassessing the value of explainable AI (XAI) in medicine: Current and future perspective"
+    area: [explainable-ai]
+  - title: "Training-free hydrostatic adjustment and limiters allow stable multi-year rollouts of AI weather models"
+    area: [physics-ai]
+  - title: "Comparing Data-Driven and Numerical Weather Prediction Forecasts of Extreme Weather: A Review"
+    area: [physics-ai]
+  - title: "Reinforcement Learning with Comparative Evidence for Social Intelligence"
+    area: [language-models]
+  - title: "Dynamics-Aware Weighting for Deep Learning Forecasts of Chaotic Systems"
+    area: [physics-ai, dynamical-systems]
+  - title: "OmniClimate-TC: Physics-Aware Visual Abstractions for Multimodal Vision–Language Reasoning over Tropical Cyclones"
+    area: [physics-ai, language-models]
+  - title: "Conditional attribution and socioeconomic exposure of the March 2026 North America early heatwave"
+    area: [dynamical-systems]
+  - title: "Deriving Strategic Market Insights with Large Language Models: A Benchmark for Forward Counterfactual Generation"
+    area: [language-models]
   - title: "ATEMPO: Amortized Transfer Entropy Model Per-lag Over-Time"
     area: [explainable-ai]
   - title: "S2S-JEPA: Predicting the Predictable at Subseasonal-to-Seasonal Timescales"

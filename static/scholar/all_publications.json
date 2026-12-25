@@ -4,6 +4,70 @@
   "updated": "2026-03-06",
   "publications": [
     {
+      "title": "Reassessing the value of explainable AI (XAI) in medicine: Current and future perspective",
+      "authors": "Hugues Turb\u00e9, Mina Bjelogrlic, Peter L. Elkin, Gianmarco Mengaldo, Wojciech Samek, Christian Lovis",
+      "venue": "arXiv preprint arXiv:2612.26658",
+      "year": 2026,
+      "cited_by": 0,
+      "url": "https://arxiv.org/abs/2612.26658"
+    },
+    {
+      "title": "Training-free hydrostatic adjustment and limiters allow stable multi-year rollouts of AI weather models",
+      "authors": "Xin Wang, Zinuo Zhang, Juntao Yang, Zhuoyuan Li, Yuxuan Yang, Chenyu Dong, Jeff Adie, Simon See, Gianmarco Mengaldo",
+      "venue": "arXiv preprint arXiv:2611.38793",
+      "year": 2026,
+      "cited_by": 0,
+      "url": "https://arxiv.org/abs/2611.38793"
+    },
+    {
+      "title": "Comparing Data-Driven and Numerical Weather Prediction Forecasts of Extreme Weather: A Review",
+      "authors": "Gabriele Messori, Hiu-Wang Lau, Chenyu Dong, Gianmarco Mengaldo, Leonardo Olivetti",
+      "venue": "arXiv preprint arXiv:2611.23863",
+      "year": 2026,
+      "cited_by": 0,
+      "url": "https://arxiv.org/abs/2611.23863"
+    },
+    {
+      "title": "Reinforcement Learning with Comparative Evidence for Social Intelligence",
+      "authors": "Keane Ong, Yuriel Ryan, Sabri Boughorbel, Vladimir Necula, Jack Wei Lun Shi, Rui Mao, Roy Ka-Wei Lee, Adriel Kuek, Nancy F. Chen, Erik Cambria, Gianmarco Mengaldo, Paul Pu Liang",
+      "venue": "arXiv preprint arXiv:2610.04072",
+      "year": 2026,
+      "cited_by": 0,
+      "url": "https://arxiv.org/abs/2610.04072"
+    },
+    {
+      "title": "Dynamics-Aware Weighting for Deep Learning Forecasts of Chaotic Systems",
+      "authors": "Zhou Fang, Gianmarco Mengaldo",
+      "venue": "arXiv preprint arXiv:2608.22277",
+      "year": 2026,
+      "cited_by": 0,
+      "url": "https://arxiv.org/abs/2608.22277"
+    },
+    {
+      "title": "OmniClimate-TC: Physics-Aware Visual Abstractions for Multimodal Vision\u2013Language Reasoning over Tropical Cyclones",
+      "authors": "Luwei Xiao, Xin Wang, Keane Ong, Jiawen Wei, Chenyu Dong, Rui Mao, Erik Cambria, Gianmarco Mengaldo",
+      "venue": "ACM International Conference on Multimedia (ACM MM)",
+      "year": 2026,
+      "cited_by": 0,
+      "url": "https://doi.org/10.1145/3767308.3836120"
+    },
+    {
+      "title": "Conditional attribution and socioeconomic exposure of the March 2026 North America early heatwave",
+      "authors": "Davide Faranda, Marco Zanchi, Pascal Yiou, Marco Chericoni, Mathieu Vrac, Haosu Tang, Stavros Dafis, Gianmarco Mengaldo, Tommaso Alberti",
+      "venue": "Environmental Research Letters",
+      "year": 2026,
+      "cited_by": 0,
+      "url": "https://iopscience.iop.org/article/10.1088/1748-9326/ae870d"
+    },
+    {
+      "title": "Deriving Strategic Market Insights with Large Language Models: A Benchmark for Forward Counterfactual Generation",
+      "authors": "Keane Ong, Rui Mao, Deeksha Varshney, Paul Pu Liang, Erik Cambria, Gianmarco Mengaldo",
+      "venue": "Empirical Methods in Natural Language Processing (EMNLP)",
+      "year": 2025,
+      "cited_by": 0,
+      "url": "https://aclanthology.org/2025.emnlp-main.575/"
+    },
+    {
       "title": "ATEMPO: Amortized Transfer Entropy Model Per-lag Over-Time",
       "authors": "Emma Andrews, Konstantinos Kontras, Keane Ong, Maarten De Vos, Gianmarco Mengaldo",
       "venue": "arXiv preprint arXiv:2610.36536",
