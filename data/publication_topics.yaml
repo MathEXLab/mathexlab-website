@@ -73,7 +73,7 @@ filters:
         image_wide: "/images/areas/model-wide.png"
         image_band: "/images/areas/model-band.png"
         source: "OmniSapiens: A Foundation Model for Social Behavior Processing via Heterogeneity-Aware Relative Policy Optimization (arXiv:2602.10635), Fig. 1, the model panel, drawn again as boxes and arrows"
-        credit: "OmniSapiens, arXiv (2026)"
+        credit: "OmniSapiens, ICML (2026)"
         description: "We build and evaluate language models for corporate sustainability analysis, public response to extreme weather and human social behaviour, and study how to interpret their reasoning."
 
 papers:
