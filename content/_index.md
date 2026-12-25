@@ -14,8 +14,8 @@ sections:
   - id: "what-we-do"
     title: "What We Do"
     intro:
-      - "We adopt an interdisciplinary approach for the analysis and forecast of complex systems. Understanding and modeling complex systems require integrating different disciplines with mathematics being the unifying language."
-      - "To cite Galileo Galilei , in Il Saggiatore (1623): ‘Philosophy [i.e., natural philosophy or physics] is written in this grand book — I mean the universe — which stands continually open to our gaze, but it cannot be understood unless one first learns to comprehend the language and interpret the characters in which it is written. It is written in the language of mathematics, and its characters are triangles, circles, and other geometrical figures, without which it is humanly impossible to understand a single word of it; without these, one is wandering around in a dark labyrinth.’"
+      - "We develop mathematics and (X)AI for complex systems: systems with many interacting parts, such as the weather, turbulent flows, soft robots and human language. We work on predicting how these systems behave, on estimating how far ahead they can be predicted, and on explaining what AI models learn about them."
+      - "Mathematics is the language that connects these problems. As Galileo Galilei wrote of the universe in Il Saggiatore (1623), ‘It is written in the language of mathematics’."
       - "We publish the code behind our papers at [github.com/MathEXLab](https://github.com/MathEXLab)."
 
 # Latest News, the last row of the home page.

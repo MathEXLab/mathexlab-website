@@ -48,7 +48,10 @@
       {{ if eq .id "area" }}
         <section class="row wide" id="research-areas">
           <h2>Research areas</h2>
-          <ul class="areas">
+          {{/* With five method cards and the applications card there are six boxes, and arrows lead from
+               the five to the sixth (".flow" in the stylesheet). With another number there are none. */}}
+          {{ $applications := hugo.Data.publication_topics.applications }}
+          <ul class="areas{{ if and $applications (eq (len .options) 5) }} flow{{ end }}">
             {{/* All plates have the same box (see ".areas" in the stylesheet): three by two, and wider
                  only between 30rem and 47rem, where there is one plate in a row. The "-wide" picture
                  is for that width. */}}
@@ -68,6 +71,23 @@
                   {{/* The foot of the plate: the words on the left, an arrow on the right. */}}
                   <span class="area-more"><span id="area-{{ .id }}-more">Related publications</span><svg viewBox="0 0 24 12" width="24" height="12" aria-hidden="true" focusable="false"><path d="M0 6h22.5M17 .8 22.5 6 17 11.2" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span>
                 </a>
+              </li>
+            {{ end }}
+            {{/* The last card: the applications that the methods in the other cards are for. */}}
+            {{ with $applications }}
+              <li class="applications">
+                <div>
+                  <h3>{{ .title }}</h3>
+                  <p>{{ .text }}</p>
+                  <ul>
+                    {{ range .focus }}
+                      <li>
+                        {{ with .icon }}<img src="{{ . }}" alt="" width="48" height="48" loading="lazy">{{ end }}
+                        <div><h4>{{ .title }}</h4>{{ with .text }}<p>{{ . }}</p>{{ end }}</div>
+                      </li>
+                    {{ end }}
+                  </ul>
+                </div>
               </li>
             {{ end }}
           </ul>

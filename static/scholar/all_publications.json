@@ -4,6 +4,70 @@
   "updated": "2026-03-06",
   "publications": [
     {
+      "title": "Reassessing the value of explainable AI (XAI) in medicine: Current and future perspective",
+      "authors": "Hugues Turb\u00e9, Mina Bjelogrlic, Peter L. Elkin, Gianmarco Mengaldo, Wojciech Samek, Christian Lovis",
+      "venue": "arXiv preprint arXiv:2612.26658",
+      "year": 2026,
+      "cited_by": 0,
+      "url": "https://arxiv.org/abs/2612.26658"
+    },
+    {
+      "title": "Training-free hydrostatic adjustment and limiters allow stable multi-year rollouts of AI weather models",
+      "authors": "Xin Wang, Zinuo Zhang, Juntao Yang, Zhuoyuan Li, Yuxuan Yang, Chenyu Dong, Jeff Adie, Simon See, Gianmarco Mengaldo",
+      "venue": "arXiv preprint arXiv:2611.38793",
+      "year": 2026,
+      "cited_by": 0,
+      "url": "https://arxiv.org/abs/2611.38793"
+    },
+    {
+      "title": "Comparing Data-Driven and Numerical Weather Prediction Forecasts of Extreme Weather: A Review",
+      "authors": "Gabriele Messori, Hiu-Wang Lau, Chenyu Dong, Gianmarco Mengaldo, Leonardo Olivetti",
+      "venue": "arXiv preprint arXiv:2611.23863",
+      "year": 2026,
+      "cited_by": 0,
+      "url": "https://arxiv.org/abs/2611.23863"
+    },
+    {
+      "title": "Reinforcement Learning with Comparative Evidence for Social Intelligence",
+      "authors": "Keane Ong, Yuriel Ryan, Sabri Boughorbel, Vladimir Necula, Jack Wei Lun Shi, Rui Mao, Roy Ka-Wei Lee, Adriel Kuek, Nancy F. Chen, Erik Cambria, Gianmarco Mengaldo, Paul Pu Liang",
+      "venue": "arXiv preprint arXiv:2610.04072",
+      "year": 2026,
+      "cited_by": 0,
+      "url": "https://arxiv.org/abs/2610.04072"
+    },
+    {
+      "title": "Dynamics-Aware Weighting for Deep Learning Forecasts of Chaotic Systems",
+      "authors": "Zhou Fang, Gianmarco Mengaldo",
+      "venue": "arXiv preprint arXiv:2608.22277",
+      "year": 2026,
+      "cited_by": 0,
+      "url": "https://arxiv.org/abs/2608.22277"
+    },
+    {
+      "title": "OmniClimate-TC: Physics-Aware Visual Abstractions for Multimodal Vision\u2013Language Reasoning over Tropical Cyclones",
+      "authors": "Luwei Xiao, Xin Wang, Keane Ong, Jiawen Wei, Chenyu Dong, Rui Mao, Erik Cambria, Gianmarco Mengaldo",
+      "venue": "ACM International Conference on Multimedia (ACM MM)",
+      "year": 2026,
+      "cited_by": 0,
+      "url": "https://doi.org/10.1145/3767308.3836120"
+    },
+    {
+      "title": "Conditional attribution and socioeconomic exposure of the March 2026 North America early heatwave",
+      "authors": "Davide Faranda, Marco Zanchi, Pascal Yiou, Marco Chericoni, Mathieu Vrac, Haosu Tang, Stavros Dafis, Gianmarco Mengaldo, Tommaso Alberti",
+      "venue": "Environmental Research Letters",
+      "year": 2026,
+      "cited_by": 0,
+      "url": "https://iopscience.iop.org/article/10.1088/1748-9326/ae870d"
+    },
+    {
+      "title": "Deriving Strategic Market Insights with Large Language Models: A Benchmark for Forward Counterfactual Generation",
+      "authors": "Keane Ong, Rui Mao, Deeksha Varshney, Paul Pu Liang, Erik Cambria, Gianmarco Mengaldo",
+      "venue": "Empirical Methods in Natural Language Processing (EMNLP)",
+      "year": 2025,
+      "cited_by": 0,
+      "url": "https://aclanthology.org/2025.emnlp-main.575/"
+    },
+    {
       "title": "ATEMPO: Amortized Transfer Entropy Model Per-lag Over-Time",
       "authors": "Emma Andrews, Konstantinos Kontras, Keane Ong, Maarten De Vos, Gianmarco Mengaldo",
       "venue": "arXiv preprint arXiv:2610.36536",
@@ -54,17 +118,18 @@
     {
       "title": "Explainable AI: Learning from the Learners",
       "authors": "Ricardo Vinuesa, Steven L Brunton, Gianmarco Mengaldo",
-      "venue": "arXiv preprint arXiv:2601.05525",
+      "venue": "Nature Communications",
       "year": 2026,
       "cited_by": 1,
-      "url": "https://arxiv.org/abs/2601.05525"
+      "url": "https://www.nature.com/articles/s41467-026-76359-w"
     },
     {
       "title": "Intelligence is Physical: Energy, Information, & a Thermodynamically Grounded Theory of Minds & Machines",
       "authors": "Melvin Chen, Erik Cambria, Cecilia Laschi, Gianmarco Mengaldo",
       "year": 2025,
       "cited_by": 0,
-      "url": "https://philsci-archive.pitt.edu/id/eprint/27741"
+      "url": "https://philsci-archive.pitt.edu/id/eprint/27741",
+      "venue": "PhilSci-Archive preprint"
     },
     {
       "title": "AI4X Roadmap: Artificial Intelligence for the advancement of scientific pursuit and its future directions",
@@ -108,10 +173,10 @@
     {
       "title": "AI Adoption Phases in Business Intelligence: From Outsourcing to Human-Centered Systems",
       "authors": "Erik Cambria, Rui Mao, Frank Xing, Gianmarco Mengaldo",
-      "venue": "Proceedings of IEEE SSCI",
-      "year": 2025,
+      "venue": "Trends and Applications in Knowledge Discovery and Data Mining, Lecture Notes in Computer Science",
+      "year": 2026,
       "cited_by": 2,
-      "url": "https://ewww.sentic.net/ai-adoption-phases-in-business-intelligence.pdf"
+      "url": "https://doi.org/10.1007/978-981-92-2014-4_3"
     },
     {
       "title": "Unlocking massively parallel spectral proper orthogonal decompositions in the PySPOD package",
@@ -122,9 +187,9 @@
       "url": "https://www.sciencedirect.com/science/article/abs/pii/S0010465524001693"
     },
     {
-      "title": "Understanding Public Perception Towards Weather Disasters Through the Lens of Metaphor.",
+      "title": "Understanding Public Perception Towards Weather Disasters Through the Lens of Metaphor",
       "authors": "Rui Mao, Qika Lin, Qiawen Liu, Gianmarco Mengaldo, Erik Cambria",
-      "venue": "IJCAI",
+      "venue": "International Joint Conference on Artificial Intelligence (IJCAI)",
       "year": 2024,
       "cited_by": 31,
       "url": "https://sentic.net/public-perception-towards-weather-disasters.pdf"
@@ -172,7 +237,7 @@
     {
       "title": "ProtoS-ViT: Visual foundation models for sparse self-explainable classifications",
       "authors": "Hugues Turb\u00e9, Mina Bjelogrlic, Gianmarco Mengaldo, Christian Lovis",
-      "venue": "arXiv preprint arXiv:2406.10025",
+      "venue": "NeurIPS 2024 Workshop on Interpretable AI: Past, Present and Future",
       "year": 2024,
       "cited_by": 13,
       "url": "https://arxiv.org/abs/2406.10025"
@@ -276,7 +341,7 @@
     {
       "title": "PySPOD: a python package for spectral proper orthogonal decomposition (SPOD)",
       "authors": "Gianmarco Mengaldo, Romit Maulik",
-      "venue": "arXiv preprint arXiv:2603.13789",
+      "venue": "Journal of Open Source Software",
       "year": 2021,
       "cited_by": 44,
       "url": "https://joss.theoj.org/papers/10.21105/joss.02862.pdf"
@@ -366,7 +431,8 @@
       "authors": "Keane Ong, Wei Dai, Carol Li, Dewei Feng, Hengzhi Li, Jingyao Wu, Jiaee Cheong, Rui Mao, Gianmarco Mengaldo, Erik Cambria, Paul Pu Liang",
       "year": 2026,
       "cited_by": 2,
-      "url": "https://arxiv.org/abs/2510.04899"
+      "url": "https://arxiv.org/abs/2510.04899",
+      "venue": "International Conference on Learning Representations (ICLR)"
     },
     {
       "title": "Leveraging LLMs for Top-Down Sector Allocation In Automated Trading",
@@ -379,7 +445,7 @@
     {
       "title": "OmniSapiens: A Foundation Model for Social Behavior Processing via Heterogeneity-Aware Relative Policy Optimization",
       "authors": "Keane Ong, Sabri Boughorbel, Luwei Xiao, Chanakya Ekbote, Wei Dai, Ao Qu, Jingyao Wu, Rui Mao, Ehsan Hoque, Erik Cambria, Gianmarco Mengaldo,  Paul Pu Liang",
-      "venue": "arXiv preprint arXiv:2602.10635",
+      "venue": "International Conference on Machine Learning (ICML)",
       "year": 2026,
       "cited_by": 0,
       "url": "https://arxiv.org/abs/2602.10635"
@@ -420,8 +486,9 @@
       "title": "El Ni\u00f1o and droughts in Southeast Asia: A stochastic-chaotic modeling approach",
       "authors": "Davide Faranda, Yuzuru Sato, Chenyu Dong, Adriano Gualandi, Robin Noyelle, Tommaso Alberti, Berengere Dubrulle, Lucas Fery, Gabriele Messori, Mathieu Vrac, Pradeebane Vaittinada Ayar, Pascal Yiou, Gianmarco Mengaldo",
       "year": "2025",
-      "venue": "American Physical Society",
-      "cited_by": 0
+      "venue": "Physical Review E",
+      "cited_by": 0,
+      "url": "https://doi.org/10.1103/PhysRevE.111.064209"
     },
     {
       "title": "Advancing the understanding of extreme events through the lens of dynamical system theory",

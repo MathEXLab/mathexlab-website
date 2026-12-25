@@ -85,16 +85,16 @@ nav a[aria-current]{border-color:var(--sky)}
    frame, like the rest of the site; no shadow.
    All plates have the same box: the same width, the same figure frame (--frame is its shape,
    width over height) and the same height. Three fill a row; one or two that are left over keep
-   that size and stand in the middle of the last row, so five areas make a row of three and a
-   centred row of two.
+   that size and stand in the middle of the last row, so the applications card
+   and the five areas make two full rows.
    Each picture is made for the shape of its frame: 1200 x 760 for 3/2 and 1500 x 600 ("-wide")
    for 2.3, the frame of a single plate in a row on small tablets, with letters of 46 and 36 px,
    so that the letters come out at one size on the page. The template picks the file; see
    layouts/index.html. */
 .areas{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:1fr;gap:1.75rem}
-.areas li{display:grid;grid-column:span 2;container-type:inline-size;--frame:3/2}
-.areas li:nth-child(3n+1):nth-last-child(2){grid-column:2/span 2}
-.areas li:nth-child(3n+1):last-child{grid-column:3/span 2}
+.areas>li{display:grid;grid-column:span 2;container-type:inline-size;--frame:3/2}
+.areas>li:nth-child(3n+1):nth-last-child(2){grid-column:2/span 2}
+.areas>li:nth-child(3n+1):last-child{grid-column:3/span 2}
 .areas a{position:relative;display:grid;grid-template-rows:auto 1fr auto;border:1px solid var(--rule);background:#fff;color:inherit;text-decoration:none}
 .areas a:hover,.areas a:focus-visible{color:inherit;border-color:var(--ink)}
 /* The figure sits on a pale grey panel, and its own white background takes the colour of the panel
@@ -118,15 +118,56 @@ nav a[aria-current]{border-color:var(--sky)}
    focus is on the plate. On a touch screen it stays under the name, as set above.
    The fade is set on the shown state only, so that nothing can fade while the page loads. */
 @media(hover:hover){
-  .area-text{position:absolute;inset:0 0 auto;aspect-ratio:var(--frame);max-width:none;margin:0;padding:1.1rem max(1.25rem,100% - 42rem) 1.1rem 1.25rem;overflow:auto;display:flex;align-items:flex-start;align-items:safe center;background:#000;color:#fff;font-size:clamp(.875rem,4.2cqi,1rem);line-height:1.45;opacity:0}
+  .area-text{position:absolute;inset:0 0 auto;aspect-ratio:var(--frame);max-width:none;margin:0;padding:.9rem max(1.25rem,100% - 42rem) .9rem 1.25rem;overflow:auto;display:flex;align-items:flex-start;align-items:safe center;background:#000;color:#fff;font-size:clamp(.875rem,4.2cqi,1rem);line-height:1.45;opacity:0}
   .areas a:hover .area-text,.areas a:focus-visible .area-text{opacity:1;transition:opacity .16s}
 }
 /* An area without a picture shows its description in the place of the picture, at all times. */
 @media all{
-  .no-picture .area-text{position:absolute;inset:0 0 auto;aspect-ratio:var(--frame);max-width:none;margin:0;padding:1.1rem max(1.25rem,100% - 42rem) 1.1rem 1.25rem;overflow:auto;display:flex;align-items:flex-start;align-items:safe center;background:var(--tint);color:var(--ink);font-size:clamp(.875rem,4.2cqi,1rem);line-height:1.45;opacity:1}
+  .no-picture .area-text{position:absolute;inset:0 0 auto;aspect-ratio:var(--frame);max-width:none;margin:0;padding:.9rem max(1.25rem,100% - 42rem) .9rem 1.25rem;overflow:auto;display:flex;align-items:flex-start;align-items:safe center;background:var(--tint);color:var(--ink);font-size:clamp(.875rem,4.2cqi,1rem);line-height:1.45;opacity:1}
 }
 @media(hover:hover){
   .areas .no-picture a:hover .area-text,.areas .no-picture a:focus-visible .area-text{background:#000;color:#fff;transition:background-color .16s,color .16s}
+}
+/* The last card, "Applications": the same box as the others, on the palest tint of the lab blue,
+   with a lab-blue frame. The icons are drawn like those of the Software page. */
+.applications>div{display:flex;flex-direction:column;padding:1.3rem 1.3rem 1.2rem;border:1px solid var(--link);background:var(--tint)}
+.applications h3{font-size:1.375rem}
+.applications>div>p{margin-top:.5rem;font-size:1rem;line-height:1.45}
+.applications ul{margin-top:auto;padding-top:.9rem}
+.applications li{display:grid;grid-template-columns:3.25rem minmax(0,1fr);gap:1rem;align-items:center;padding-block:1rem;border-top:1px solid var(--rule)}
+.applications li:last-child{padding-bottom:0}
+.applications img{width:3.25rem;height:3.25rem}
+.applications li h4{margin:0;font-size:1.0625rem;line-height:1.35}
+.applications li p{margin-top:.15rem;color:var(--grey);font-size:.9375rem;line-height:1.4}
+/* The lines from the five methods to the applications: a short line from each method card, one
+   line that collects them in the gap between the cards, and an arrow into the last card.
+   From 62rem the collecting line runs across, between the two rows. */
+.flow{--line:1.5px solid var(--link);--gx:1.75rem;--gy:4rem;gap:var(--gy) var(--gx)}
+.flow>li{position:relative}
+.flow>li::after,.flow>.applications::before,.flow>.applications>div::before{content:"";position:absolute;pointer-events:none}
+.flow>.applications>div::before{width:.55rem;height:.55rem;border-right:var(--line);border-bottom:var(--line)}
+@media(min-width:62.0625rem){
+  .flow>li::after{left:50%;height:calc(var(--gy)/2);border-left:var(--line);translate:-50% 0}
+  .flow>li:nth-child(-n+3)::after{top:100%}
+  .flow>li:nth-child(n+4)::after{bottom:100%}
+  .flow>.applications::before{right:50%;width:calc(200% + 2*var(--gx));bottom:calc(100% + var(--gy)/2);border-top:var(--line);translate:0 50%}
+  .flow>.applications>div::before{left:50%;bottom:calc(100% + 2px);translate:-50% 0;rotate:45deg}
+}
+/* Two cards in a row: the collecting line runs down between the two columns. */
+@media(min-width:47.0625rem) and (max-width:62rem){
+  .flow{--gx:4rem;--gy:1.75rem}
+  .flow>li::after{top:50%;width:calc(var(--gx)/2);border-top:var(--line);translate:0 -50%}
+  .flow>li:nth-child(odd)::after{left:100%}
+  .flow>li:nth-child(even)::after{right:100%}
+  .flow>.applications::before{right:calc(100% + var(--gx)/2);height:calc(200% + 2*var(--gy));bottom:50%;border-left:var(--line);translate:50% 0}
+  .flow>.applications>div::before{top:50%;right:calc(100% + 2px);translate:0 -50%;rotate:-45deg}
+}
+/* One card in a row: one arrow, from the last method card down into the applications. */
+@media(max-width:47rem){
+  .flow{--gy:1.25rem;padding-bottom:2.25rem}
+  .flow>.applications{translate:0 2.25rem}
+  .flow>.applications::after{left:50%;bottom:100%;height:3.5rem;border-left:var(--line);translate:-50% 0}
+  .flow>.applications>div::before{left:50%;bottom:calc(100% + 2px);translate:-50% 0;rotate:45deg}
 }
 .page-note{padding-bottom:2.4rem}
 /* Software page: a small line icon above the name of each package */
@@ -314,8 +355,8 @@ h2+.alumni-title{margin-top:1.4rem;padding-top:1.6rem;border-top:1px solid var(-
 /* Narrower windows: two plates in a row; one that is left over keeps its size, in the middle. */
 @media(max-width:62rem){
   .areas{grid-template-columns:repeat(4,minmax(0,1fr))}
-  .areas li,.areas li:nth-child(3n+1):nth-last-child(2),.areas li:nth-child(3n+1):last-child{grid-column:span 2}
-  .areas li:nth-child(odd):last-child{grid-column:2/span 2}
+  .areas>li,.areas>li:nth-child(3n+1):nth-last-child(2),.areas>li:nth-child(3n+1):last-child{grid-column:span 2}
+  .areas>li:nth-child(odd):last-child{grid-column:2/span 2}
 }
 @media(max-width:70rem){
   .hero-copy{padding-block:2.4rem 3rem}
@@ -354,7 +395,7 @@ h2+.alumni-title{margin-top:1.4rem;padding-top:1.6rem;border-top:1px solid var(-
   /* Small tablets and phones: one plate in a row. Its frame is wide, with the "-wide" picture,
      down to 30rem; below that it is 3 by 2 again (see the next block). */
   .areas{grid-template-columns:minmax(0,1fr);gap:1.25rem}
-  .areas li:nth-child(n):nth-child(n){grid-column:auto;--frame:2.3}
+  .areas>li:nth-child(n):nth-child(n){grid-column:auto;--frame:2.3}
   .row,.md-row,.area{grid-template-columns:minmax(0,1fr);padding-block:1.8rem 2.2rem}
   .md-row>*{grid-column:1}
   .md-row>h1:first-child,.md-row>h2:first-child{grid-row:auto}
@@ -372,6 +413,6 @@ h2+.alumni-title{margin-top:1.4rem;padding-top:1.6rem;border-top:1px solid var(-
   .gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:30rem){
-  .areas li:nth-child(n):nth-child(n){--frame:3/2}
+  .areas>li:nth-child(n):nth-child(n){--frame:3/2}
 }
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition-duration:0s!important}}

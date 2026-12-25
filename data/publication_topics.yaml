@@ -31,6 +31,20 @@
 #
 # The tags below are a first pass made from the titles. Please correct them.
 
+# `applications` is the last card of the research areas on the home page: what the methods in the
+# other cards are for. Arrows lead to it from the five method cards. It is not a filter of the
+# publication list.
+applications:
+  title: "Applications"
+  text: "We develop these methods for problems that matter to society and industry. Our main focus at present:"
+  focus:
+    - title: "Weather and climate"
+      text: "Forecasting, predictability, and extreme events"
+      icon: "/images/applications/weather-climate.svg"
+    - title: "Engineering"
+      text: "Vehicle aerodynamics, soft robotics, and complex systems optimization"
+      icon: "/images/applications/engineering.svg"
+
 filters:
   - id: area
     title: "Research area"
@@ -44,7 +58,7 @@ filters:
         credit: "S2S-JEPA, arXiv (2026)"
         description: "We combine physics and machine learning for weather and climate: subseasonal-to-seasonal forecasts, hybrid climate models with physical constraints, and data assimilation."
       - id: dynamical-systems
-        title: "Dynamical Systems Theory"
+        title: "Nonlinear Dynamics"
         image: "/images/areas/lorenz.jpg"
         image_wide: "/images/areas/lorenz-wide.jpg"
         image_band: "/images/areas/lorenz-band.jpg"
@@ -73,10 +87,26 @@ filters:
         image_wide: "/images/areas/model-wide.png"
         image_band: "/images/areas/model-band.png"
         source: "OmniSapiens: A Foundation Model for Social Behavior Processing via Heterogeneity-Aware Relative Policy Optimization (arXiv:2602.10635), Fig. 1, the model panel, drawn again as boxes and arrows"
-        credit: "OmniSapiens, arXiv (2026)"
+        credit: "OmniSapiens, ICML (2026)"
         description: "We build and evaluate language models for corporate sustainability analysis, public response to extreme weather and human social behaviour, and study how to interpret their reasoning."
 
 papers:
+  - title: "Reassessing the value of explainable AI (XAI) in medicine: Current and future perspective"
+    area: [explainable-ai]
+  - title: "Training-free hydrostatic adjustment and limiters allow stable multi-year rollouts of AI weather models"
+    area: [physics-ai]
+  - title: "Comparing Data-Driven and Numerical Weather Prediction Forecasts of Extreme Weather: A Review"
+    area: [physics-ai]
+  - title: "Reinforcement Learning with Comparative Evidence for Social Intelligence"
+    area: [language-models]
+  - title: "Dynamics-Aware Weighting for Deep Learning Forecasts of Chaotic Systems"
+    area: [physics-ai, dynamical-systems]
+  - title: "OmniClimate-TC: Physics-Aware Visual Abstractions for Multimodal Vision–Language Reasoning over Tropical Cyclones"
+    area: [physics-ai, language-models]
+  - title: "Conditional attribution and socioeconomic exposure of the March 2026 North America early heatwave"
+    area: [dynamical-systems]
+  - title: "Deriving Strategic Market Insights with Large Language Models: A Benchmark for Forward Counterfactual Generation"
+    area: [language-models]
   - title: "ATEMPO: Amortized Transfer Entropy Model Per-lag Over-Time"
     area: [explainable-ai]
   - title: "S2S-JEPA: Predicting the Predictable at Subseasonal-to-Seasonal Timescales"
