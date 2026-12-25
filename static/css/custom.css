@@ -118,12 +118,12 @@ nav a[aria-current]{border-color:var(--sky)}
    focus is on the plate. On a touch screen it stays under the name, as set above.
    The fade is set on the shown state only, so that nothing can fade while the page loads. */
 @media(hover:hover){
-  .area-text{position:absolute;inset:0 0 auto;aspect-ratio:var(--frame);max-width:none;margin:0;padding:1.1rem max(1.25rem,100% - 42rem) 1.1rem 1.25rem;overflow:auto;display:flex;align-items:flex-start;align-items:safe center;background:#000;color:#fff;font-size:clamp(.875rem,4.2cqi,1rem);line-height:1.45;opacity:0}
+  .area-text{position:absolute;inset:0 0 auto;aspect-ratio:var(--frame);max-width:none;margin:0;padding:.9rem max(1.25rem,100% - 42rem) .9rem 1.25rem;overflow:auto;display:flex;align-items:flex-start;align-items:safe center;background:#000;color:#fff;font-size:clamp(.875rem,4.2cqi,1rem);line-height:1.45;opacity:0}
   .areas a:hover .area-text,.areas a:focus-visible .area-text{opacity:1;transition:opacity .16s}
 }
 /* An area without a picture shows its description in the place of the picture, at all times. */
 @media all{
-  .no-picture .area-text{position:absolute;inset:0 0 auto;aspect-ratio:var(--frame);max-width:none;margin:0;padding:1.1rem max(1.25rem,100% - 42rem) 1.1rem 1.25rem;overflow:auto;display:flex;align-items:flex-start;align-items:safe center;background:var(--tint);color:var(--ink);font-size:clamp(.875rem,4.2cqi,1rem);line-height:1.45;opacity:1}
+  .no-picture .area-text{position:absolute;inset:0 0 auto;aspect-ratio:var(--frame);max-width:none;margin:0;padding:.9rem max(1.25rem,100% - 42rem) .9rem 1.25rem;overflow:auto;display:flex;align-items:flex-start;align-items:safe center;background:var(--tint);color:var(--ink);font-size:clamp(.875rem,4.2cqi,1rem);line-height:1.45;opacity:1}
 }
 @media(hover:hover){
   .areas .no-picture a:hover .area-text,.areas .no-picture a:focus-visible .area-text{background:#000;color:#fff;transition:background-color .16s,color .16s}
