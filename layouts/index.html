@@ -1,13 +1,8 @@
 {{ define "main" }}
-{{/* The picture in the black band: "banner" in the front matter, a wide picture that fills the band
-     (with a second, narrower file for phones). Without it the lab's globe is shown, whole and enlarged. */}}
-{{ $banner := .Params.banner | default dict }}
-{{ $hero := $banner.image | default .Params.featured_image | default "/main.001/main_colored_bw.001.png" }}
+{{ $hero := .Params.featured_image | default "/main.001/main_colored_bw.001.png" }}
 <section class="hero" aria-labelledby="title">
-  <figure class="banner{{ if $banner.image }} fill{{ end }}">
-    <picture>
-      {{- with $banner.image_narrow }}<source media="(max-width:30rem)" srcset="{{ . }}">{{ end -}}
-      <img src="{{ $hero }}" alt="" fetchpriority="high"></picture>
+  <figure class="banner">
+    <img src="{{ $hero }}" alt="" fetchpriority="high">
   </figure>
   {{/* Title and line on the left of the text column; the principal investigator, taken from the
        first entry of the "pi" section of the People page, beside them. */}}

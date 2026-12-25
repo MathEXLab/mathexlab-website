@@ -7,12 +7,6 @@ aliases:
 # 1. To ensure Netlify triggers a build on our exampleSite instance, we need to change a file in the exampleSite directory.
 theme_version: '2.8.2'
 featured_image_mobile: '/main.001/mobile.001.png'
-# The picture in the black band at the top of the home page: trajectories of a damped pendulum,
-# made by scripts/banner/make_banner.py. `image_narrow` is shown on phones. Remove these three
-# lines to show the lab's globe again.
-banner:
-  image: "/images/banner/pendulum.svg"
-  image_narrow: "/images/banner/pendulum-narrow.svg"
 cascade:
   featured_image: '/main.001/main_colored_bw.001.png'
 

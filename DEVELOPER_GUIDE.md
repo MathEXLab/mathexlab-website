@@ -176,19 +176,6 @@ python3 make_area_pictures.py --src sources --font LibreFranklin-Medium.ttf --ou
 
 For a new picture made by hand, keep to the same rules: a white background, the picture centred with a small even margin, the two colours of the site (blue `#1c02c3`, orange `#f06c21`), and letters in Libre Franklin Medium at the sizes above. Give the paper it comes from under `source` and `credit`.
 
-### Changing the picture at the top of the home page
-
-The black band at the top of the home page shows the picture named under `banner` in the front matter of `content/_index.md`: `image`, and `image_narrow` on phones. It fills the band from edge to edge and is cut at the top and bottom or at the sides as the window changes, so a picture for it should be wide (about 3.2 to 1; about 1.6 to 1 for the narrow one), on black, with nothing important near its edges.
-
-The present picture shows trajectories of a damped pendulum, each coloured by the rest position it ends in. It is drawn as SVG, in the colours of the lab's banner, by `scripts/banner/make_banner.py` (it needs numpy):
-
-```bash
-cd scripts/banner
-python3 make_banner.py ../../static/images/banner
-```
-
-Without `banner` in the front matter the band shows the lab's globe (`featured_image`), whole and enlarged, as before.
-
 ### Updating the news on the home page
 
 The last row of the home page, "Latest News", is the `news` block in the front matter of `content/_index.md`.
