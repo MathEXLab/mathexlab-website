@@ -40,27 +40,14 @@ news:
     gianmarco: "Gianmarco Mengaldo"
   posts:
     - from: "gianmarco"
-      embed: "https://www.linkedin.com/embed/feed/update/urn:li:share:7492893653531586563"
-      link: "https://www.linkedin.com/posts/gianmarco-m_nature-communications-xai-activity-7492893655716798464-vfTG"
+      embed: "https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7533727342167330816"
+      link: "https://www.linkedin.com/posts/gianmarco-m_dynamical-systems-ai-ugcPost-7533727342167330816-QOpA"
     - from: "gianmarco"
-      embed: "https://www.linkedin.com/embed/feed/update/urn:li:share:7473581608567193600"
-      link: "https://www.linkedin.com/posts/gianmarco-m_rl-reasoning-activity-7473581610035200001-1GxW"
+      embed: "https://www.linkedin.com/embed/feed/update/urn:li:activity:7533447756825329664"
+      link: "https://www.linkedin.com/posts/gianmarco-m_can-a-medium-range-ai-weather-model-run-stably-activity-7533447756825329664-5a04"
     - from: "gianmarco"
-      embed: "https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7470744641487667200"
-      link: "https://www.linkedin.com/posts/gianmarco-m_job-description-ugcPost-7470744641487667200-3uM_"
-    # The three posts that were on the home page until December 2026 (added on 29 October 2026,
-    # posted on 28, 26 and 8 October). Their links do not show whose posts they are, so they are
-    # switched off. To show one again, move it to the top of the list without the "#" and fill
-    # in `from`, if it is a post of one of the two accounts.
-    # - from: ""
-    #   embed: "https://www.linkedin.com/embed/feed/update/urn:li:share:7521221325902790656"
-    #   link: "https://lnkd.in/p/eYMdmPEE"
-    # - from: ""
-    #   embed: "https://www.linkedin.com/embed/feed/update/urn:li:share:7520409103576399872"
-    #   link: "https://lnkd.in/p/eZf3ki3h"
-    # - from: ""
-    #   embed: "https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7513933527076241409"
-    #   link: "https://lnkd.in/p/eYzF8h9X"
+      embed: "https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7533054893906042881"
+      link: "https://www.linkedin.com/posts/gianmarco-m_it-was-a-pleasure-to-welcome-leading-researchers-ugcPost-7533054893906042881-GgYN"
   follow:
     - label: "MathEXLab on LinkedIn"
       url: "https://www.linkedin.com/company/mathexlab"
