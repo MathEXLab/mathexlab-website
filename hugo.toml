@@ -20,9 +20,16 @@ recent_posts_number = 3
 cover_dimming_class = "bg-black-30"
 mainSections = ["positions", "research-highlights", "seminars"]
 
+# Links in the footer of every page. `label` is the text of the link.
 [[params.ananke_socials]]
 name = "linkedin"
+label = "LinkedIn"
 url = "https://www.linkedin.com/company/mathexlab"
+
+[[params.ananke_socials]]
+name = "youtube"
+label = "YouTube"
+url = "https://www.youtube.com/@mathexlab"
 
 [caches]
   [caches.images]

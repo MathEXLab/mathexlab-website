@@ -1,8 +1,13 @@
 {{ define "main" }}
-{{ $hero := .Params.featured_image | default "/main.001/main_colored_bw.001.png" }}
+{{/* The picture in the black band: "banner" in the front matter, a wide picture that fills the band
+     (with a second, narrower file for phones). Without it the lab's globe is shown, whole and enlarged. */}}
+{{ $banner := .Params.banner | default dict }}
+{{ $hero := $banner.image | default .Params.featured_image | default "/main.001/main_colored_bw.001.png" }}
 <section class="hero" aria-labelledby="title">
-  <figure class="banner">
-    <img src="{{ $hero }}" alt="" fetchpriority="high">
+  <figure class="banner{{ if $banner.image }} fill{{ end }}">
+    <picture>
+      {{- with $banner.image_narrow }}<source media="(max-width:30rem)" srcset="{{ . }}">{{ end -}}
+      <img src="{{ $hero }}" alt="" fetchpriority="high"></picture>
   </figure>
   {{/* Title and line on the left of the text column; the principal investigator, taken from the
        first entry of the "pi" section of the People page, beside them. */}}
@@ -40,8 +45,8 @@
   {{ end }}
 
   {{/* Research areas, from data/publication_topics.yaml: framed plates across the full width of the
-       page. Each is one link to the publication list filtered by that area. The description of an
-       area is laid over its picture on hover; see ".areas" in the stylesheet. */}}
+       page, all of one size. Each is one link to the publication list filtered by that area. The
+       description of an area is laid over its picture on hover; see ".areas" in the stylesheet. */}}
   {{ with site.GetPage "/publications" }}
     {{ $list := .RelPermalink }}
     {{ range site.Data.publication_topics.filters }}
@@ -49,20 +54,15 @@
         <section class="row wide" id="research-areas">
           <h2>Research areas</h2>
           <ul class="areas">
-            {{/* The box of a plate has one of three shapes, by the width of the window and the place of
-                 the area in the list (see ".areas" in the stylesheet): the two plates of a last row of
-                 two are wide, and a plate alone in the last row of two columns is a band. */}}
-            {{ $n := len .options }}
-            {{ range $i, $a := .options }}
-              {{ $wide := and (eq (mod $n 3) 2) (ge $i (sub $n 2)) }}
-              {{ $band := and (eq (mod $n 2) 1) (eq $i (sub $n 1)) }}
+            {{/* All plates have the same box (see ".areas" in the stylesheet): three by two, and wider
+                 only between 30rem and 47rem, where there is one plate in a row. The "-wide" picture
+                 is for that width. */}}
+            {{ range $a := .options }}
               <li{{ if not .image }} class="no-picture"{{ end }}>
                 {{ $id := .id }}
                 {{/* The link is named by the area and "Related publications"; the description is read after it. */}}
                 <a href="{{ $list }}?area={{ .id }}" data-area="{{ .id }}" aria-labelledby="area-{{ .id }}-name area-{{ .id }}-more"{{ with .description }} aria-describedby="area-{{ $id }}-text"{{ end }}>
                   <span class="area-image{{ with .fit }} {{ . }}{{ end }}{{ if eq .anchor "top" }} top{{ end }}">{{ with .image }}<picture>
-                    {{- if and $wide $a.image_wide }}<source media="(min-width:62.0625rem)" srcset="{{ $a.image_wide }}">{{ end }}
-                    {{- if and $band $a.image_band }}<source media="(min-width:47.0625rem) and (max-width:62rem)" srcset="{{ $a.image_band }}">{{ end }}
                     {{- with $a.image_wide }}<source media="(min-width:30.0625rem) and (max-width:47rem)" srcset="{{ . }}">{{ end -}}
                     <img src="{{ . }}" alt="" loading="lazy"></picture>{{ end }}</span>
                   <div class="area-body">
@@ -81,7 +81,45 @@
     {{ end }}
   {{ end }}
 
-  {{/* The Markdown body of content/_index.md. Its first heading becomes the subject on the left. */}}
+  {{/* Latest News, from "news" in the front matter of content/_index.md: up to three LinkedIn posts
+       in one row, then a row of links. A post is shown only if its "from" names one of the accounts
+       listed under "accounts"; any other is left out, with a warning in the build. The posts are
+       shown at four fifths of their size; see ".posts" in the stylesheet. */}}
+  {{ with .Params.news }}
+    {{ $accounts := .accounts | default dict }}
+    {{ $posts := slice }}
+    {{ range .posts }}
+      {{ $from := .from | default "" | lower }}
+      {{ if and $from (isset $accounts $from) (strings.HasPrefix .embed "https://www.linkedin.com/embed/feed/update/") }}
+        {{ $posts = $posts | append . }}
+      {{ else }}
+        {{ warnf "content/_index.md: the LinkedIn post %q is not shown: \"from\" must name one of the accounts under news.accounts, and \"embed\" must be the address from LinkedIn's embed code." .embed }}
+      {{ end }}
+    {{ end }}
+    <section class="row news" id="latest-news">
+      <h2>{{ .title | default "Latest News" }}</h2>
+      <div>
+        {{ with first 3 $posts }}
+          <ul class="posts">
+            {{ range . }}
+              {{ $address := index (split .embed "?") 0 }}
+              <li>
+                <div class="embed"><iframe src="{{ $address | safeURL }}?collapsed=1" title="LinkedIn post by {{ index $accounts (lower .from) }}" loading="lazy" allowfullscreen></iframe></div>
+                <p class="more"><a href="{{ .link | default (replace $address "/embed/feed/update/" "/feed/update/") }}" target="_blank" rel="noopener">View on LinkedIn</a></p>
+              </li>
+            {{ end }}
+          </ul>
+        {{ end }}
+        {{ with .follow }}
+          <ul class="follow">
+            {{ range . }}<li><a href="{{ .url }}" target="_blank" rel="noopener"><span>{{ .label }}</span>{{ partial "arrow-out.html" }}</a></li>{{ end }}
+          </ul>
+        {{ end }}
+      </div>
+    </section>
+  {{ end }}
+
+  {{/* The Markdown body of content/_index.md, if it has one. Its first heading becomes the subject on the left. */}}
   {{ with .Content }}<section class="md-row">{{ . }}</section>{{ end }}
 </div>
 {{ end }}

@@ -8,7 +8,7 @@
       {{ with site.GetPage "/contact" }}<li><a href="{{ .RelPermalink }}">Contact</a></li>{{ end }}
       <li><a href="https://github.com/MathEXLab">GitHub</a></li>
       {{ range site.Params.ananke_socials }}
-        <li><a href="{{ .url }}">{{ if eq .name "linkedin" }}LinkedIn{{ else }}{{ .name | title }}{{ end }}</a></li>
+        <li><a href="{{ .url }}">{{ .label | default (.name | title) }}</a></li>
       {{ end }}
       <li>© {{ site.Title }} {{ now.Year }}</li>
     </ul>

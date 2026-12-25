@@ -150,7 +150,7 @@ Add an entry to one of the groups of the `alumni` section of `content/people/ind
 
 Add an entry to the relevant file under `static/all_publications.json`, or to scrape directly from Google Scholar, run `python scripts/scrape_google_scholar.py "<GOOGLE_SCHOLAR_ID>" START_YEAR` to scrape all papers by that author from starting year or later. Publications should deduplicate if they already exist.
 
-Then give the paper its research area or areas in `data/publication_topics.yaml`, using the title exactly as it is in the JSON file. These tags drive the filter buttons on the Publications page; a paper without them appears under "All" only. The research areas themselves (their names and order) are defined at the top of the same file, together with the picture and the short description that each area has on the home page. A description is laid over the picture on hover, so keep it to about 250 characters. The pictures are figures from the lab's papers; the paper and figure are noted under `source` in the data file, with a short form under `credit` that is printed in small grey type under the name, and cut figures are kept in `static/images/areas/`. A picture is shown whole inside a white margin, in a frame three units wide and two high (wider for the last two areas). An area without a picture shows its description in the frame instead.
+Then give the paper its research area or areas in `data/publication_topics.yaml`, using the title exactly as it is in the JSON file. These tags drive the filter buttons on the Publications page; a paper without them appears under "All" only. The research areas themselves (their names and order) are defined at the top of the same file, together with the picture and the short description that each area has on the home page. A description is laid over the picture on hover, so keep it to about 250 characters. The pictures are figures from the lab's papers; the paper and figure are noted under `source` in the data file, with a short form under `credit` that is printed in small grey type under the name, and cut figures are kept in `static/images/areas/`. A picture is shown whole inside a white margin, in a frame three units wide and two high, the same for every area; the plates all have one size, and one or two that are left over in the last row stand in the middle of it. An area without a picture shows its description in the frame instead.
 
 ### Adding a software package
 
@@ -158,17 +158,16 @@ Add an entry under `packages` in `content/software/index.md` (name, summary, lan
 
 ### Changing the picture of a research area
 
-The pictures on the home page are made as one set, so that they fit their boxes and have the same lettering. A box has one of three shapes, depending on the width of the window and the place of the area in the list, so each picture comes in three files:
+The pictures on the home page are made as one set, so that they fit their boxes and have the same lettering. All plates have the same box. Its frame is three by two, and wider only on small tablets, where there is one plate in a row, so each picture comes in two files:
 
 | Key in `data/publication_topics.yaml` | Size | Used for | Letters |
 |---|---|---|---|
 | `image` | 1200 x 760 | rows of three or two plates, and phones | 46 px |
-| `image_wide` | 1500 x 600 | the two wide plates of a last row of two, and small tablets | 36 px |
-| `image_band` | 1840 x 552 | a single plate across a whole row | 32 px |
+| `image_wide` | 1500 x 600 | one plate in a row, on small tablets | 36 px |
 
-Only `image` is needed; where one of the others is missing, `image` is shown in its place, smaller.
+Only `image` is needed; where `image_wide` is missing, `image` is shown in its place, smaller. (`image_band`, 1840 x 552, is still made by the script and named in the data file, but no layout uses it at present.)
 
-To change the five existing pictures, edit `scripts/area_pictures/make_area_pictures.py` and run it (it needs Pillow, numpy and scipy):
+To change the five existing pictures, edit `scripts/area_pictures/make_area_pictures.py` and run it (it needs Pillow, numpy, scipy and matplotlib):
 
 ```bash
 cd scripts/area_pictures
@@ -176,6 +175,36 @@ python3 make_area_pictures.py --src sources --font LibreFranklin-Medium.ttf --ou
 ```
 
 For a new picture made by hand, keep to the same rules: a white background, the picture centred with a small even margin, the two colours of the site (blue `#1c02c3`, orange `#f06c21`), and letters in Libre Franklin Medium at the sizes above. Give the paper it comes from under `source` and `credit`.
+
+### Changing the picture at the top of the home page
+
+The black band at the top of the home page shows the picture named under `banner` in the front matter of `content/_index.md`: `image`, and `image_narrow` on phones. It fills the band from edge to edge and is cut at the top and bottom or at the sides as the window changes, so a picture for it should be wide (about 3.2 to 1; about 1.6 to 1 for the narrow one), on black, with nothing important near its edges.
+
+The present picture shows trajectories of a damped pendulum, each coloured by the rest position it ends in. It is drawn as SVG, in the colours of the lab's banner, by `scripts/banner/make_banner.py` (it needs numpy):
+
+```bash
+cd scripts/banner
+python3 make_banner.py ../../static/images/banner
+```
+
+Without `banner` in the front matter the band shows the lab's globe (`featured_image`), whole and enlarged, as before.
+
+### Updating the news on the home page
+
+The last row of the home page, "Latest News", is the `news` block in the front matter of `content/_index.md`.
+
+`posts` are the LinkedIn posts, newest first; the first three are shown, small, in one row. Only posts of the two accounts listed under `accounts` are shown: the lab's page (`mathexlab`) and the principal investigator's profile (`gianmarco`). Do not add posts of other accounts.
+
+To add a post: on LinkedIn open the "..." menu of the post and choose "Embed this post". Copy the address that follows `src=` in the code that LinkedIn offers and add an entry at the top of the list:
+
+```yaml
+    - from: "mathexlab"        # or "gianmarco"
+      embed: "https://www.linkedin.com/embed/feed/update/urn:li:share:0000000000000000000"
+```
+
+`link` is optional (the address that "View on LinkedIn" opens, if it should differ from the post itself). An entry whose `from` is missing or names another account is left out, and `hugo` prints a warning. LinkedIn offers no feed that a site can read by itself, so this list is kept by hand.
+
+`follow` is the row of links under the posts (the two LinkedIn accounts and the lab's YouTube channel). Videos are not shown on the home page.
 
 ### Adding a position or seminar
 
