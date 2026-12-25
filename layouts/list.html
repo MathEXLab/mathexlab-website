@@ -11,7 +11,7 @@
           <li class="plain">
             <div>
               <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
-              {{ with (.Params.description | default .Params.summary) }}<p>{{ . }}</p>{{ end }}
+              {{ with partial "lede.html" . }}<p>{{ . }}</p>{{ end }}
             </div>
           </li>
         {{ end }}

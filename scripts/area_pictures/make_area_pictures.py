@@ -1,12 +1,11 @@
 #!/usr/bin/env python3
 """Pictures of the research areas on the home page, made as one set.
 
-For each area this writes the picture in the three shapes of box that the home page uses
-(see ".areas" in static/css/custom.css):
+For each area this writes the picture in three shapes (see ".areas" in static/css/custom.css):
 
   name.jpg        1200 x 760   plates in rows of three or two, and phones
-  name-wide.jpg   1500 x 600   the two wide plates of a last row of two, and small tablets
-  name-band.jpg   1840 x 552   a single plate across a whole row
+  name-wide.jpg   1500 x 600   one plate in a row, on small tablets
+  name-band.jpg   1840 x 552   a single plate across a whole row (no layout uses it at present)
 
 In every file the picture is fitted to the canvas and centred, recoloured into the two colours
 of the site (warm colours to the lab orange, cool colours to the lab blue), and lettered in
@@ -16,9 +15,10 @@ out at the same size on the page in all three shapes.
 Usage:
   python3 make_area_pictures.py --src sources --font LibreFranklin-Medium.ttf --out ../../static/images/areas
 
-Needs Pillow, numpy and scipy.
+Needs Pillow, numpy, scipy and matplotlib (matplotlib only sets the equation of the
+Explainable AI picture).
 """
-import argparse, math, pathlib
+import argparse, io, math, pathlib
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 from scipy import ndimage
@@ -160,7 +160,9 @@ def car(W, H, F):
     return c
 
 
-# ---- Explainable AI: two ECG leads with their relevance, Nature Machine Intelligence (2023) Fig. 1d
+# ---- Explainable AI until December 2026: two ECG leads with their relevance, Nature Machine
+# Intelligence (2023) Fig. 1d. No longer in AREAS; to make it again, put this line back there:
+#   ('ecg', ecg, 'ecg', ecg_source, 'jpg', 92)
 LEADS = ((28, 33, 568, 128), (28, 171, 568, 266)); BAR = (609, 43, 647, 266)
 
 
@@ -199,6 +201,70 @@ def ecg(W, H, F):
         place(c, bar.rotate(-90, expand=True), x, y - bh / 2, bw2, bh); x += bw2 + 0.35 * F
         text(d, (x, y), '+', F, anchor='lm')
     return c
+
+
+# ---- Explainable AI: the autoencoder of "Explainable AI: Learning from the Learners" (Nature
+# Communications, 2026), Fig. 2, drawn again. A film of a swinging pendulum goes in on the left and
+# comes out on the right; the two nodes in the middle are the coordinates that the network finds,
+# and under them is the equation of motion that is then learned in those coordinates.
+LAYERS = (7, 5, 3, 2, 3, 5, 7)      # nodes in each layer; the smallest layer is the latent one
+EQUATION = r'$\ddot{\theta} = -\dfrac{g}{L}\,\sin(\theta) - \delta\,\dot{\theta}$'
+WIRE = (160, 166, 175)
+
+
+def equation(px, colour):
+    """The equation as a picture with a clear background, letters px high. The site's typeface has
+    no Greek letters, so matplotlib sets the equation in its own sans-serif (DejaVu Sans)."""
+    import matplotlib
+    matplotlib.use('Agg')
+    from matplotlib.figure import Figure
+    with matplotlib.rc_context({'mathtext.fontset': 'dejavusans'}):
+        fig = Figure(dpi=72); fig.patch.set_alpha(0)
+        fig.text(0, 0, EQUATION, fontsize=px, color=[c / 255 for c in colour])
+        b = io.BytesIO(); fig.savefig(b, format='png', bbox_inches='tight', pad_inches=0.02, transparent=True)
+    return Image.open(b).convert('RGBA')
+
+
+def autoencoder(W, H, F):
+    S = 3; im = Image.new('RGB', (W * S, H * S), 'white'); d = ImageDraw.Draw(im)
+    lw = max(2, round(F / 15))
+    eq = equation(1.05 * F * S, ORANGE); ew, eh = eq.width / S, eq.height / S
+    mg = 0.02 * W; gap_eq = 0.55 * F; n = max(LAYERS); nl = len(LAYERS)
+    # everything is sized in pitches (the distance between two nodes of a layer): the side of a
+    # pendulum frame, the gap between a frame and the network, and the distance between layers
+    k_frame, k_gap, k_layer = (3.4, 1.0, 2.1) if W / H >= 2.2 else (2.8, 0.7, 1.55)
+    pitch = min((H - 2 * mg - gap_eq - eh) / (n - 1 + 0.9), (W - 2 * mg) / (2 * k_frame + 2 * k_gap + (nl - 1) * k_layer + 0.9))
+    r = 0.31 * pitch; side = k_frame * pitch; gap = k_gap * pitch; dx = k_layer * pitch
+    net_w = (nl - 1) * dx + 2 * r; total_w = 2 * side + 2 * gap + net_w; net_h = (n - 1) * pitch + 2 * r
+    x0 = (W - total_w) / 2; y0 = (H - (net_h + gap_eq + eh)) / 2; cy = y0 + net_h / 2
+    pos = [[(x0 + side + gap + r + i * dx, cy + (j - (m - 1) / 2) * pitch) for j in range(m)] for i, m in enumerate(LAYERS)]
+    for a, b in zip(pos, pos[1:]):
+        for p in a:
+            for q in b:
+                d.line([(p[0] * S, p[1] * S), (q[0] * S, q[1] * S)], fill=WIRE, width=max(2, round(lw * S * 0.45)))
+    for m, layer in zip(LAYERS, pos):
+        latent = m == min(LAYERS); rr = r * (1.12 if latent else 1)
+        for x, y in layer:
+            d.ellipse([(x - rr) * S, (y - rr) * S, (x + rr) * S, (y + rr) * S], fill=ORANGE if latent else BLUE,
+                      outline=ORANGE if latent else BLUE, width=lw * S)
+
+    def pendulum(fx):
+        fy = cy - side / 2; pw = round(1.5 * lw * S)      # a little heavier than the wires
+        d.rectangle([fx * S, fy * S, (fx + side) * S, (fy + side) * S], fill='white', outline=BLUE, width=pw)
+        px, py = fx + 0.56 * side, fy + 0.16 * side; L = 0.62 * side; a0, a1 = math.radians(24), -math.radians(24)
+        at = lambda t, u=1.0: ((px - u * L * math.sin(t)) * S, (py + u * L * math.cos(t)) * S)
+        for k in range(1, 9):       # the path of the swing, dashed
+            d.line([at(a0 + (a1 - a0) * (k + u) / 9) for u in np.linspace(0.18, 0.72, 6)], fill=BLUE, width=pw, joint='curve')
+        for k in range(6):          # the rod at the other end of the swing, dashed
+            d.line([at(a1, (k + 0.15) / 6), at(a1, (k + 0.7) / 6)], fill=BLUE, width=pw)
+        d.line([at(a0, 0), at(a0)], fill=BLUE, width=pw)
+        (bx, by), rb, rp = at(a0), 0.105 * side * S, 0.028 * side * S
+        d.ellipse([bx - rb, by - rb, bx + rb, by + rb], fill='white', outline=BLUE, width=pw)
+        d.ellipse([px * S - rp, py * S - rp, px * S + rp, py * S + rp], fill=GREY)
+
+    pendulum(x0); pendulum(x0 + total_w - side)
+    im.paste(eq, (round((W / 2 - ew / 2) * S), round((y0 + net_h + gap_eq) * S)), eq)
+    return im.resize((W, H), Image.LANCZOS)
 
 
 # ---- Language Models: the model panel of OmniSapiens Fig. 1, drawn again as boxes and arrows ------
@@ -271,7 +337,7 @@ def model(W, H, F):
 
 
 AREAS = (('skill-maps', maps, 'maps', maps_source, 'jpg', 86), ('lorenz', lorenz, 'lorenz', lorenz_source, 'jpg', 90),
-         ('road-car', car, 'car', car_source, 'jpg', 90), ('ecg', ecg, 'ecg', ecg_source, 'jpg', 92), ('model', model, None, None, 'png', None))
+         ('road-car', car, 'car', car_source, 'jpg', 90), ('autoencoder', autoencoder, None, None, 'png', None), ('model', model, None, None, 'png', None))
 SOURCES = {key: load() for _, _, key, load, _, _ in AREAS if key}
 OUT.mkdir(parents=True, exist_ok=True); made = {}
 for name, draw, _, _, ext, q in AREAS:

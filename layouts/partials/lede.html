@@ -1,0 +1,9 @@
+{{/* The short line under a page title: the page's `description`, or else its `summary`.
+     From version 0.169 Hugo reads `summary` from the front matter in another way. The site is
+     built with 0.157 on GitHub and with newer versions on people's own computers, so both ways
+     are here. */}}
+{{ $text := .Description }}
+{{ if not $text }}
+  {{ if ge hugo.Version "0.169.0" }}{{ $text = .RawSummary }}{{ else }}{{ $text = .Params.summary }}{{ end }}
+{{ end }}
+{{ return $text }}
