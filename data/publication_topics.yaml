@@ -39,10 +39,10 @@ applications:
   text: "We develop these methods for problems that matter to society and industry. Our main focus at present:"
   focus:
     - title: "Weather and climate"
-      text: "Forecasts weeks ahead, extreme events, and stable long-term climate simulations"
+      text: "Forecasting, predictability, extreme events, and stable long-term climate simulations"
       icon: "/images/applications/weather-climate.svg"
     - title: "Engineering"
-      text: "Vehicle aerodynamics, vibrating structures, and soft and underwater robots"
+      text: "Vehicle aerodynamics, soft and underwater robots"
       icon: "/images/applications/engineering.svg"
 
 filters:
