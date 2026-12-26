@@ -22,7 +22,7 @@ cover_dimming_class = "bg-black-30"
 mainSections = ["positions", "research-highlights", "seminars"]
 # Pages with several photographs under the title (People, Seminars): the seconds each photograph is
 # shown before the next one takes its place. 0: the photographs change only when a visitor picks one.
-slide_seconds = 6
+slide_seconds = 4
 
 # Links in the footer of every page. `label` is the text of the link.
 [[params.ananke_socials]]

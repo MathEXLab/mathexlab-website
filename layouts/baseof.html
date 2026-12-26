@@ -17,8 +17,13 @@
   {{ partial "twitter_cards.html" . }}
   {{ with site.Params.favicon }}<link rel="icon" href="{{ . | relURL }}">{{ end }}
   <link rel="preload" href="{{ "fonts/libre-franklin.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="{{ "css/custom.css" | relURL }}" data-site-css>
-  <script src="{{ "js/site.js" | relURL }}" defer></script>
+  {{/* The addresses of the stylesheet and the script carry a mark made from their content. After a
+       change the mark is new, so a browser fetches the new file at once and cannot show a new page
+       with the styles or the script it kept from before. */}}
+  {{ $css := substr (readFile "static/css/custom.css" | sha256) 0 10 }}
+  {{ $js := substr (readFile "static/js/site.js" | sha256) 0 10 }}
+  <link rel="stylesheet" href="{{ "css/custom.css" | relURL }}?v={{ $css }}" data-site-css>
+  <script src="{{ "js/site.js" | relURL }}?v={{ $js }}" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>

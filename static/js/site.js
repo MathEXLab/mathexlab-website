@@ -17,9 +17,10 @@ window.matchMedia('(max-width: 80rem)').addEventListener('change', () => setMenu
 // Lead figures with several photographs: numbered buttons switch between them, and the photographs
 // follow one another by themselves, in a loop. Each is shown for `data-seconds` seconds
 // (slide_seconds in hugo.toml; 0 turns this off).
-// The change waits while the mouse is on the figure, while the figure is out of view and while the
-// page is in the background. It stops when the visitor picks a photograph or presses "Pause", and it
-// never starts for visitors who have asked their system for less motion.
+// The change waits while the mouse is on the buttons, while the figure is out of view and while the
+// page is in the background. A mouse on the picture itself does not hold it. It stops when the
+// visitor picks a photograph or presses "Pause", and it never starts for visitors who have asked
+// their system for less motion.
 document.querySelectorAll('[data-scenes]').forEach(figure => {
   const scenes = [...figure.querySelectorAll('.lead-crop img')];
   const choices = [...figure.querySelectorAll('.timestamps button')];
@@ -47,7 +48,8 @@ document.querySelectorAll('[data-scenes]').forEach(figure => {
   const toggle = document.createElement('button');
   toggle.type = 'button';
   toggle.className = 'pause';
-  figure.querySelector('.timestamps').prepend(toggle);
+  const controls = figure.querySelector('.timestamps');
+  controls.prepend(toggle);
   const running = () => playing && !hovered && inView && !document.hidden;
   function arm() {                           // call after every change of state: one timer at most
     clearTimeout(timer);
@@ -62,8 +64,8 @@ document.querySelectorAll('[data-scenes]').forEach(figure => {
   }
   stop = () => { playing = false; arm(); };
   toggle.addEventListener('click', () => { playing = !playing; arm(); });
-  figure.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { hovered = true; arm(); } });
-  figure.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') { hovered = false; arm(); } });
+  controls.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { hovered = true; arm(); } });
+  controls.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') { hovered = false; arm(); } });
   document.addEventListener('visibilitychange', arm);
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(entries => { inView = entries[entries.length - 1].isIntersecting; arm(); }, {threshold: .25}).observe(figure);
