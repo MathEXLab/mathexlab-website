@@ -31,19 +31,9 @@
 #
 # The tags below are a first pass made from the titles. Please correct them.
 
-# `applications` is the last card of the research areas on the home page: what the methods in the
-# other cards are for. Arrows lead to it from the five method cards. It is not a filter of the
-# publication list.
-applications:
-  title: "Applications"
-  text: "We develop these methods for problems that matter to society and industry. Current main focus:"
-  focus:
-    - title: "Weather and climate"
-      text: "Forecasting, predictability, and extreme events"
-      icon: "/images/applications/weather-climate.svg"
-    - title: "Engineering"
-      text: "Soft robotics and complex systems optimization"
-      icon: "/images/applications/engineering.svg"
+# What the methods are for: one sentence beside the "Research areas" heading on the home page.
+# Markdown; the two applications are in bold. It is not a filter of the publication list.
+applications: "We develop these methods for problems that matter to society and industry. Current main focus: **Weather and climate**, and **engineering**."
 
 filters:
   - id: area
