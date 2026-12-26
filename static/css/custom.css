@@ -130,9 +130,11 @@ nav a[aria-current]{border-color:var(--sky)}
 .page-note{padding-bottom:2.4rem}
 /* Software page: a small line icon above the name of each package */
 .software-icon{display:block;width:3.5rem;height:3.5rem;margin-bottom:.7rem}
-/* The packages come in groups, each under its heading. A package name keeps the size it had. */
-.software-group>h2{padding-bottom:1.6rem;font-size:1.75rem}
-.software-group+.software-group{margin-top:2.4rem}
+/* The packages come in groups. A group has a large heading and, well below it, a thick dark line
+   in place of the hairline over its first package. A package name keeps the size it had. */
+.software-group>h2{padding-bottom:1.9rem;border-bottom:3px solid var(--ink);font-size:2.375rem;line-height:1.15;letter-spacing:-.01em}
+.software-group>h2+.row{border-top:0}
+.software-group+.software-group{margin-top:3.6rem}
 .software-name h3{font-size:1.375rem;font-weight:650;line-height:1.28;text-wrap:balance}
 /* The link from a software package to its repository: a small button with a hairline frame and
    square corners, like the plates of the home page. The GitHub mark, the words in the colour of
@@ -373,8 +375,8 @@ h2+.alumni-title{margin-top:1.4rem;padding-top:1.6rem;border-top:1px solid var(-
   .md-row>*{grid-column:1}
   .md-row>h1:first-child,.md-row>h2:first-child{grid-row:auto}
   .row h2,.software-name h3,.md-row>h1:first-child,.md-row>h2:first-child{font-size:1.5rem}
-  .software-group>h2{padding-bottom:1.2rem}
-  .software-group+.software-group{margin-top:1.4rem}
+  .software-group>h2{padding-bottom:1.4rem;font-size:2rem}
+  .software-group+.software-group{margin-top:2.4rem}
   .intro,.lede{font-size:1.125rem}
   .page-head{padding-block:2.2rem 1.8rem}
   .profiles,.profiles.three{grid-template-columns:minmax(0,1fr)}
