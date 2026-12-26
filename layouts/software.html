@@ -2,13 +2,17 @@
 {{ partial "page-head.html" . }}
 <div class="wrap">
   {{ with .Content }}<div class="page-note">{{ . }}</div>{{ end }}
-  {{/* One row per package of the front matter: icon and name on the left, the rest on the right.
+  {{/* The packages come in groups (`groups` in the front matter), each under its heading.
+       One row per package: icon and name on the left, the rest on the right.
        The icons are in static/images/software/; a package without one simply has none. */}}
-  {{ range .Params.packages }}
+  {{ range .Params.groups }}
+  <section class="software-group" id="{{ .title | anchorize }}">
+    <h2>{{ .title }}</h2>
+    {{ range .packages }}
     <section class="row" id="{{ .name | anchorize }}">
       <div class="software-name">
         {{ with .icon }}<img class="software-icon" src="{{ . }}" alt="" width="48" height="48">{{ end }}
-        <h2>{{ .name }}</h2>
+        <h3>{{ .name }}</h3>
       </div>
       <div>
         {{ with .summary }}<p>{{ . }}</p>{{ end }}
@@ -27,6 +31,8 @@
         {{ end }}
       </div>
     </section>
+    {{ end }}
+  </section>
   {{ end }}
 </div>
 {{ end }}

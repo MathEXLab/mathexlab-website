@@ -154,7 +154,7 @@ Then give the paper its research area or areas in `data/publication_topics.yaml`
 
 ### Adding a software package
 
-Add an entry under `packages` in `content/software/index.md` (name, summary, language, license, repo, papers). For its icon, put an SVG file in `static/images/software/` and name it under `icon`; the existing ones are 48 by 48 units, dark lines two units thick, with one element in the lab blue (`#1c02c3`) and one in the lab orange (`#f06c21`). A package without `icon` is shown without one.
+The packages are shown in groups (Forecasting, Data Analysis). Add an entry under `packages` of the group it belongs to in `content/software/index.md` (name, summary, language, license, repo, papers). A new group is a new entry under `groups` with a `title` and its own `packages`. For its icon, put an SVG file in `static/images/software/` and name it under `icon`; the existing ones are 48 by 48 units, dark lines two units thick, with one element in the lab blue (`#1c02c3`) and one in the lab orange (`#f06c21`). A package without `icon` is shown without one.
 
 ### Changing the picture of a research area
 

@@ -14,24 +14,61 @@ document.addEventListener('keydown', e => {
 });
 window.matchMedia('(max-width: 80rem)').addEventListener('change', () => setMenu(false));
 
-// Lead figures with several photographs: numbered buttons switch between them.
+// Lead figures with several photographs: numbered buttons switch between them, and the photographs
+// follow one another by themselves, in a loop. Each is shown for `data-seconds` seconds
+// (slide_seconds in hugo.toml; 0 turns this off).
+// The change waits while the mouse is on the figure, while the figure is out of view and while the
+// page is in the background. It stops when the visitor picks a photograph or presses "Pause", and it
+// never starts for visitors who have asked their system for less motion.
 document.querySelectorAll('[data-scenes]').forEach(figure => {
   const scenes = [...figure.querySelectorAll('.lead-crop img')];
   const choices = [...figure.querySelectorAll('.timestamps button')];
+  let current = 0;
+  let stop = () => {};                       // set below when the photographs change by themselves
   function show(which) {
-    const n = (which + scenes.length) % scenes.length;
-    scenes.forEach((s, i) => s.classList.toggle('active', i === n));
-    choices.forEach((c, i) => c.setAttribute('aria-pressed', String(i === n)));
-    return n;
+    current = (which + scenes.length) % scenes.length;
+    scenes.forEach((s, i) => s.classList.toggle('active', i === current));
+    choices.forEach((c, i) => c.setAttribute('aria-pressed', String(i === current)));
+    return current;
   }
   choices.forEach((button, i) => {
-    button.addEventListener('click', () => show(i));
+    button.addEventListener('click', () => { stop(); show(i); });
     button.addEventListener('keydown', e => {
       if (!['ArrowRight', 'ArrowLeft'].includes(e.key)) return;
       e.preventDefault();
+      stop();
       choices[show(i + (e.key === 'ArrowRight' ? 1 : -1))].focus({preventScroll: true});
     });
   });
+
+  const wait = Number(figure.dataset.seconds) * 1000;
+  if (scenes.length < 2 || !(wait > 0) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  let playing = true, hovered = false, inView = !('IntersectionObserver' in window), timer;
+  const toggle = document.createElement('button');
+  toggle.type = 'button';
+  toggle.className = 'pause';
+  figure.querySelector('.timestamps').prepend(toggle);
+  const running = () => playing && !hovered && inView && !document.hidden;
+  function arm() {                           // call after every change of state: one timer at most
+    clearTimeout(timer);
+    toggle.textContent = playing ? 'Pause' : 'Play';
+    if (running()) timer = setTimeout(step, wait);
+  }
+  function step() {
+    const next = scenes[(current + 1) % scenes.length];
+    next.loading = 'eager';                  // it may not have been fetched yet
+    const ready = next.decode ? next.decode().catch(() => {}) : Promise.resolve();
+    ready.then(() => { if (running()) show(current + 1); arm(); });
+  }
+  stop = () => { playing = false; arm(); };
+  toggle.addEventListener('click', () => { playing = !playing; arm(); });
+  figure.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { hovered = true; arm(); } });
+  figure.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') { hovered = false; arm(); } });
+  document.addEventListener('visibilitychange', arm);
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(entries => { inView = entries[entries.length - 1].isIntersecting; arm(); }, {threshold: .25}).observe(figure);
+  }
+  arm();
 });
 
 // People page: a biography opens in a dialog from the photograph or the "Bio" button.

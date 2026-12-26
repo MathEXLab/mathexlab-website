@@ -1,10 +1,13 @@
 {{/* Wide photograph under the page title, from `featured_image`, `featured_image_2` ... `featured_image_12`.
-     Several photographs get numbered buttons. The home banner image, which every page inherits, is left out. */}}
+     Several photographs get numbered buttons and follow one another by themselves, in a loop: `data-seconds`
+     is the time each one is shown, from `slide_seconds` in hugo.toml (0: no automatic change). See site.js.
+     The home banner image, which every page inherits, is left out. */}}
+{{ $seconds := 6 }}{{ if isset site.Params "slide_seconds" }}{{ $seconds = site.Params.slide_seconds }}{{ end }}
 {{ $imgs := slice }}
 {{ with .Params.featured_image }}{{ if not (strings.HasPrefix . "/main.001/") }}{{ $imgs = $imgs | append . }}{{ end }}{{ end }}
 {{ range seq 2 12 }}{{ with index $.Params (printf "featured_image_%d" .) }}{{ $imgs = $imgs | append . }}{{ end }}{{ end }}
 {{ if $imgs }}
-<figure class="wrap lead-image" data-scenes>
+<figure class="wrap lead-image" data-scenes{{ if gt (len $imgs) 1 }} data-seconds="{{ $seconds }}"{{ end }}>
   <div class="lead-crop">
     {{ range $i, $src := $imgs }}<img{{ if eq $i 0 }} class="active"{{ else }} loading="lazy"{{ end }} src="{{ $src }}" alt="">{{ end }}
   </div>
