@@ -4,7 +4,7 @@
   {{ with .Params.intro }}<p>{{ . }}</p>{{ end }}
   <ul class="gallery">
     {{ range .Params.gallery_images }}
-      <li><a href="{{ .src }}"><img src="{{ .src }}" alt="" loading="lazy"></a></li>
+      <li><a href="{{ .src }}">{{ partial "picture.html" (dict "src" .src "loading" "lazy" "widths" (slice 420 630 840 1260) "sizes" "(max-width:47rem) 50vw, (max-width:62rem) 33vw, 403px") }}</a></li>
     {{ end }}
   </ul>
 </div>

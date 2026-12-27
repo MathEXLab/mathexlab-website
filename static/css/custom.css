@@ -28,6 +28,11 @@ h4{font-size:1rem;font-weight:600;line-height:1.4}
 p{max-width:42rem;text-wrap:pretty}
 p+p{margin-top:1em}
 img,video{display:block;max-width:100%;height:auto}
+/* A picture element only chooses the file for its img. It makes no box, and neither do the sources
+   in it (left alone, a source would count as an empty item in a flex or grid row and add a gap),
+   so every rule for an img holds as if the img stood alone. */
+picture{display:contents}
+source{display:none}
 /* Links, three kinds.
    In running text a link keeps the colour of the text and carries a thin underline in the lab blue.
    A title or a name that leads somewhere (a paper, a position, a person) is plain text.
@@ -99,7 +104,6 @@ nav a[aria-current]{border-color:var(--sky)}
 /* The figure sits on a pale grey panel, and its own white background takes the colour of the panel
    (multiply), so that figures from different papers look like one set. */
 .area-image{display:block;aspect-ratio:var(--frame);padding:1.1rem;overflow:hidden;background:var(--panel)}
-.area-image picture{display:contents}
 .area-image img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
 .area-image.cover img,.area-image.bleed img{object-fit:cover}
 .area-image.bleed{padding:0}

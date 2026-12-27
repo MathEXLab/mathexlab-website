@@ -2,6 +2,9 @@ baseURL = "https://www.mathexlab.com/"
 # Called languageCode before Hugo 0.158. Older versions ignore this line and use "en".
 locale = 'en-us'
 title = 'MathEXLab'
+# Time allowed for building one page. The first build after a change of pictures makes their smaller
+# copies (see [module] below), which takes longer than Hugo's usual limit on a slow machine.
+timeout = '300s'
 # The site no longer uses a theme: every template is in layouts/ and the stylesheet is static/css/custom.css.
 disableKinds = ['taxonomy', 'term']
 
@@ -38,6 +41,21 @@ url = "https://www.linkedin.com/company/mathexlab"
 name = "youtube"
 label = "YouTube"
 url = "https://www.youtube.com/@mathexlab"
+
+# Smaller WebP copies of the pictures are made when the site is built (layouts/partials/webp.html),
+# and each page sends the copy that fits the visitor's screen. The files in static/ stay as they are.
+# "Lanczos" keeps fine lines and lettering sharper than Hugo's default.
+[imaging]
+  resampleFilter = "Lanczos"
+
+# This offers the pictures in static/ to Hugo's image processing.
+[module]
+  [[module.mounts]]
+    source = "assets"
+    target = "assets"
+  [[module.mounts]]
+    source = "static"
+    target = "assets"
 
 [caches]
   [caches.images]

@@ -197,6 +197,14 @@ To add a post: on LinkedIn open the "..." menu of the post and choose "Embed thi
 
 Create a new Markdown file under `content/positions/` or `content/seminars/` following existing examples. A new position also needs an entry in `content/positions/_index.md`, which is what the Contact page lists. Keep that entry short: title, status, one or two sentences in `role`, and the links. The details belong on the page of the position.
 
+### Adding or changing a picture
+
+Put the picture in `static/images/` at its full size, as before, and name it in the page. Nothing else is needed: when the site is built, Hugo makes smaller copies of every picture (WebP, at the sizes the pages show them) and each visitor's screen gets the copy it needs. The files in `static/` are never changed.
+
+- The first build after pictures change takes longer (about half a minute for all of them). Later builds reuse the copies.
+- A picture with a colour profile (Display P3, which Keynote and recent phones write) looks duller in Hugo's copies, because Hugo drops the profile. The banner of the home page is such a picture. Make its copies with `python3 scripts/webp_copies.py static/main.001/main_colored_bw.001.png 1920`; the site uses the copies it finds beside a picture. Do the same after replacing the banner.
+- The templates call `layouts/partials/picture.html` for every picture. A new template should do the same; `widths` and `sizes` say how wide the picture is shown.
+
 ### Updating site configuration
 
 Global settings (site title, theme colour, social links) are in [hugo.toml](hugo.toml). Custom CSS is in [static/css/custom.css](static/css/custom.css).

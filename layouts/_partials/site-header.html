@@ -3,12 +3,12 @@
   <div class="wrap header-inner">
     <a class="brand" href="{{ "/" | relURL }}" aria-label="NUS College of Design and Engineering and {{ site.Title }}, home">
       <span class="college">
-        <img class="nus" width="143" height="65" src="{{ "images/brand/nus-white.png" | relURL }}" alt="National University of Singapore">
+        {{ partial "picture.html" (dict "src" "/images/brand/nus-white.png" "class" "nus" "width" 143 "height" 65 "alt" "National University of Singapore" "widths" (slice 143) "sizes" "96px" "lossless" true) }}
         <span class="college-rule"></span>
-        <img class="cde" width="802" height="324" src="{{ "images/brand/cde.png" | relURL }}" alt="College of Design and Engineering">
+        {{ partial "picture.html" (dict "src" "/images/brand/cde.png" "class" "cde" "width" 802 "height" 324 "alt" "College of Design and Engineering" "widths" (slice 240 360) "sizes" "118px" "lossless" true) }}
       </span>
       <span class="lab-rule"></span>
-      <img class="lab" width="843" height="300" src="{{ "images/brand/mathexlab-white.png" | relURL }}" alt="{{ site.Title }}">
+      {{ partial "picture.html" (dict "src" "/images/brand/mathexlab-white.png" "class" "lab" "width" 843 "height" 300 "alt" site.Title "widths" (slice 300 450) "sizes" "149px" "lossless" true) }}
     </a>
     <button aria-label="Open menu" aria-controls="navigation" aria-expanded="false" type="button" id="menu" class="menu">
       <span></span><span></span><span></span>

@@ -1,0 +1,55 @@
+{{/* Smaller copies of one picture of the site, as WebP, for a `srcset`.
+
+     Takes a dict:
+       src      the address as the pages write it, e.g. "/images/people/a.jpg"
+       widths   the widths wanted, in pixels, e.g. (slice 400 800 1200)
+       quality  1 to 100, optional (80), for photographs
+       lossless true for drawings, logos and other pictures with flat colour and thin lines: every
+                pixel is kept, where the usual compression would dull and soften them
+
+     Returns a dict with `srcset`, the text for that attribute. A copy is never wider than the
+     picture itself. Returns an empty dict when the picture cannot be processed (not a file under
+     static/, an SVG or a GIF, or a Hugo that cannot write WebP); the page then shows it as it is.
+
+     Hugo makes the copies at build time and keeps them in its cache, so only new or changed
+     pictures cost time. The pictures in static/ are offered to it by the mount in hugo.toml.
+
+     Hugo drops a picture's colour profile. For the few pictures that have one that matters (the
+     banner of the home page, exported from Keynote in Display P3), copies made beforehand by
+     scripts/webp_copies.py stand beside the picture as <name>-<width>.webp. Where such copies
+     exist for the widths wanted, they are used and Hugo makes none. */}}
+{{ $out := dict }}
+{{ $src := .src | default "" }}
+{{ $path := strings.TrimPrefix "/" (index (split $src "?") 0) }}
+{{ $lower := lower $path }}
+{{ $how := printf "q%d" (.quality | default 80) }}{{ if .lossless }}{{ $how = "lossless" }}{{ end }}
+{{ $outside := or (strings.HasPrefix $src "http") (strings.HasPrefix $src "//") }}
+{{ $kept := or (strings.HasSuffix $lower ".svg") (strings.HasSuffix $lower ".gif") }}
+{{ $stem := strings.TrimSuffix (path.Ext $path) $path }}
+{{ $made := slice }}
+{{ if and $path (not $outside) }}
+  {{ range .widths }}
+    {{ $copy := printf "%s-%d.webp" $stem . }}
+    {{ if fileExists (printf "static/%s" $copy) }}{{ $made = $made | append (printf "%s %dw" (relURL $copy) .) }}{{ end }}
+  {{ end }}
+{{ end }}
+{{ if $made }}
+  {{ $out = dict "srcset" (delimit $made ", ") }}
+{{ else if and $path (not $outside) (not $kept) }}
+  {{ with resources.Get $path }}
+    {{ $img := . }}
+    {{ $own := .Width }}
+    {{ $widths := slice }}
+    {{ range $.widths }}{{ if lt . $own }}{{ $widths = $widths | append . }}{{ end }}{{ end }}
+    {{ if lt (len $widths) (len $.widths) }}{{ $widths = $widths | append $own }}{{ end }}
+    {{ $parts := slice }}
+    {{ range $widths }}
+      {{/* AutoOrient turns a photograph the way its camera marked it, which a resized copy would otherwise lose. */}}
+      {{ with try ($img.Filter images.AutoOrient (images.Process (printf "resize %dx webp %s" . $how))) }}
+        {{ with .Value }}{{ $parts = $parts | append (printf "%s %dw" .RelPermalink .Width) }}{{ end }}
+      {{ end }}
+    {{ end }}
+    {{ if $parts }}{{ $out = dict "srcset" (delimit $parts ", ") }}{{ end }}
+  {{ end }}
+{{ end }}
+{{ return $out }}

@@ -1,0 +1,17 @@
+{{/* One picture, sent at the size the screen needs.
+
+     Takes a dict:
+       src       the address as the pages write it (required)
+       widths    the widths of the copies to offer, about one, two and three times the width shown
+       sizes     how wide the picture is shown, in the words of the `sizes` attribute, e.g.
+                 "(max-width:47rem) 50vw, 320px"
+       alt, class, loading ("lazy"), priority ("high"), width, height: optional
+       quality, lossless: optional, see webp.html (photographs need neither)
+
+     Browsers that read WebP, which is all current ones, take a copy from the `source`. Others take
+     the picture itself from the `img`. A `picture` element makes no box of its own
+     (see the stylesheet), so the page is laid out as with a plain `img`. */}}
+{{- $webp := partial "webp.html" (dict "src" .src "widths" (.widths | default (slice 480 960 1440)) "quality" .quality "lossless" .lossless) -}}
+{{- with $webp.srcset }}<picture><source type="image/webp" srcset="{{ . }}" sizes="{{ $.sizes | default "100vw" }}">{{ end -}}
+<img{{ with .class }} class="{{ . }}"{{ end }}{{ with .width }} width="{{ . }}"{{ end }}{{ with .height }} height="{{ . }}"{{ end }} src="{{ .src }}" alt="{{ .alt }}"{{ with .loading }} loading="{{ . }}"{{ end }}{{ with .priority }} fetchpriority="{{ . }}"{{ end }}>
+{{- if $webp.srcset }}</picture>{{ end -}}

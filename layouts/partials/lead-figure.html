@@ -9,7 +9,7 @@
 {{ if $imgs }}
 <figure class="wrap lead-image" data-scenes{{ if gt (len $imgs) 1 }} data-seconds="{{ $seconds }}"{{ end }}>
   <div class="lead-crop">
-    {{ range $i, $src := $imgs }}<img{{ if eq $i 0 }} class="active"{{ else }} loading="lazy"{{ end }} src="{{ $src }}" alt="">{{ end }}
+    {{ range $i, $src := $imgs }}{{ partial "picture.html" (dict "src" $src "class" (cond (eq $i 0) "active" "") "loading" (cond (eq $i 0) "" "lazy") "widths" (slice 640 960 1280 1920) "sizes" "(max-width:80rem) 100vw, 1216px" "quality" 75) }}{{ end }}
   </div>
   {{ if gt (len $imgs) 1 }}
   <figcaption>
