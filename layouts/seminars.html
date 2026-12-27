@@ -11,7 +11,7 @@
           <ul class="entries">
             {{ range . }}
               <li id="{{ .id }}"{{ if not .speaker_image }} class="plain"{{ end }}>
-                {{ with .speaker_image }}<span class="thumb"><img src="{{ . }}" alt="" loading="lazy"></span>{{ end }}
+                {{ with .speaker_image }}<span class="thumb">{{ partial "picture.html" (dict "src" . "loading" "lazy" "widths" (slice 140 280 420) "sizes" "(max-width:47rem) 88px, 136px") }}</span>{{ end }}
                 <div>
                   <h3>{{ .title }}</h3>
                   <p class="byline">{{ .speaker }}{{ if and .speaker .date }}, {{ end }}{{ .date }}</p>
@@ -20,7 +20,7 @@
                       <summary>Details</summary>
                       {{ with .summary }}<p>{{ . }}</p>{{ end }}
                       {{ with .description }}{{ partial "blocks.html" . }}{{ end }}
-                      {{ with .poster }}<figure><img src="{{ . }}" alt="" loading="lazy"></figure>{{ end }}
+                      {{ with .poster }}<figure>{{ partial "picture.html" (dict "src" . "loading" "lazy" "widths" (slice 520 1040) "sizes" "(max-width:47rem) 100vw, 512px") }}</figure>{{ end }}
                     </details>
                   {{ end }}
                 </div>

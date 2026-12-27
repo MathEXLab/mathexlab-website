@@ -2,7 +2,7 @@
 {{ $hero := .Params.featured_image | default "/main.001/main_colored_bw.001.png" }}
 <section class="hero" aria-labelledby="title">
   <figure class="banner">
-    <img src="{{ $hero }}" alt="" fetchpriority="high">
+    {{ partial "picture.html" (dict "src" $hero "priority" "high" "widths" (slice 1920) "sizes" "100vw" "lossless" true) }}
   </figure>
   {{/* Title and line on the left of the text column; the principal investigator, taken from the
        first entry of the "pi" section of the People page, beside them. */}}
@@ -13,7 +13,7 @@
     {{ end }}
     {{ with $pi }}
       <div class="hero-pi">
-        {{ with .image }}<span class="portrait"><img src="{{ . }}" alt=""></span>{{ end }}
+        {{ with .image }}<span class="portrait">{{ partial "picture.html" (dict "src" . "widths" (slice 224 352 545) "sizes" "(max-width:47rem) 112px, 176px") }}</span>{{ end }}
         {{ partial "person-links.html" .links }}
       </div>
     {{ end }}
@@ -63,7 +63,14 @@
                 {{/* The link is named by the area and "Related publications"; the description is read after it. */}}
                 <a href="{{ $list }}?area={{ .id }}" data-area="{{ .id }}" aria-labelledby="area-{{ .id }}-name area-{{ .id }}-more"{{ with .description }} aria-describedby="area-{{ $id }}-text"{{ end }}>
                   <span class="area-image{{ with .fit }} {{ . }}{{ end }}{{ if eq .anchor "top" }} top{{ end }}">{{ with .image }}<picture>
-                    {{- with $a.image_wide }}<source media="(min-width:30.0625rem) and (max-width:47rem)" srcset="{{ . }}">{{ end -}}
+                    {{- /* Each source comes twice: smaller WebP copies first, then the picture itself for browsers without WebP.
+                           Drawings (PNG) keep every pixel; photographs and maps (JPEG) are compressed. */ -}}
+                    {{- $drawn := strings.HasSuffix (lower .) ".png" -}}
+                    {{- with $a.image_wide }}
+                      {{- with (partial "webp.html" (dict "src" . "widths" (slice 750 1500) "lossless" $drawn)).srcset }}<source media="(min-width:30.0625rem) and (max-width:47rem)" type="image/webp" srcset="{{ . }}" sizes="100vw">{{ end -}}
+                      <source media="(min-width:30.0625rem) and (max-width:47rem)" srcset="{{ . }}">
+                    {{- end -}}
+                    {{- with (partial "webp.html" (dict "src" . "widths" (slice 400 800 1200) "lossless" $drawn)).srcset }}<source type="image/webp" srcset="{{ . }}" sizes="(max-width:30rem) 100vw, (max-width:62rem) 45vw, 30vw">{{ end -}}
                     <img src="{{ . }}" alt="" loading="lazy"></picture>{{ end }}</span>
                   <div class="area-body">
                     <h3 id="area-{{ .id }}-name">{{ .title }}</h3>

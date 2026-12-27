@@ -4,7 +4,7 @@
      Takes: heading, href (optional page of its own), meta, text, facts, links, image. */}}
 {{ $logo := and .image (or (strings.Contains .image "/sponsors/") (strings.Contains .image "/collaborators/")) }}
 <li{{ if not .image }} class="plain"{{ end }}>
-  {{ with .image }}<span class="thumb{{ if $logo }} logo{{ end }}"><img src="{{ . }}" alt="" loading="lazy"></span>{{ end }}
+  {{ with .image }}<span class="thumb{{ if $logo }} logo{{ end }}">{{ partial "picture.html" (dict "src" . "loading" "lazy" "widths" (slice 140 280 420) "sizes" "(max-width:47rem) 88px, 136px") }}</span>{{ end }}
   <div>
     {{ with .heading }}<h3>{{ if $.href }}<a href="{{ $.href }}">{{ . }}</a>{{ else }}{{ . }}{{ end }}</h3>{{ end }}
     {{ with .meta }}<p class="status">{{ . }}</p>{{ end }}
