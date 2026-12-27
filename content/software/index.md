@@ -9,11 +9,14 @@ menu:
 # The packages come in groups, each shown under its `title`. One entry per package under `packages`.
 # `summary` follows the description of the repository on GitHub. `language`, `license` and `papers`
 # are optional.
+# `logo` is the picture shown for the package: its icon, its name and the lab's name, made from
+# `icon` by scripts/software_logos/make_logos.py. Without `logo` the icon is shown above the name.
 groups:
   - title: "Forecasting"
     packages:
       - name: "PCNN-GCM"
         icon: "/images/software/pcnn-gcm.svg"
+        logo: "/images/software/pcnn-gcm-logo.svg"
         summary: "CondensNet, a self-adaptive physical constraint neural network architecture with a condensation correction network (ConCorrNet), for global climate models."
         language: "Fortran"
         license: "GNU General Public License v3.0"
@@ -24,6 +27,7 @@ groups:
 
       - name: "DAW"
         icon: "/images/software/daw.svg"
+        logo: "/images/software/daw-logo.svg"
         summary: "Codebase for DAW: Dynamics-Aware Weighting for Deep Learning Forecasts of Chaotic Systems."
         language: "Python"
         repo: "https://github.com/MathEXLab/DAW"
@@ -35,6 +39,7 @@ groups:
     packages:
       - name: "PySPOD"
         icon: "/images/software/pyspod.svg"
+        logo: "/images/software/pyspod-logo.svg"
         summary: "A Python package for spectral proper orthogonal decomposition (SPOD)."
         language: "Python"
         license: "MIT License"
@@ -47,6 +52,7 @@ groups:
 
       - name: "TLR"
         icon: "/images/software/tlr.svg"
+        logo: "/images/software/tlr-logo.svg"
         summary: "Python code and Jupyter notebooks for time-lagged recurrence, a data-driven method to estimate the predictability of dynamical systems."
         language: "Python"
         repo: "https://github.com/MathEXLab/TLR"
@@ -56,6 +62,7 @@ groups:
 
       - name: "DyEM"
         icon: "/images/software/dyem.svg"
+        logo: "/images/software/dyem-logo.svg"
         summary: "Dynamical error metrics for assessing and analyzing machine learning forecasts."
         language: "Python"
         repo: "https://github.com/MathEXLab/DyEM"
@@ -65,6 +72,7 @@ groups:
 
       - name: "ATEMPO"
         icon: "/images/software/atempo.svg"
+        logo: "/images/software/atempo-logo.svg"
         summary: "Official implementation of ATEMPO: Amortized Transfer Entropy Model Per-Lag Over-Time."
         language: "Python"
         license: "MIT License"
@@ -75,6 +83,7 @@ groups:
 
       - name: "MMTT-Bench"
         icon: "/images/software/mmtt-bench.svg"
+        logo: "/images/software/mmtt-bench-logo.svg"
         summary: "Implementation of \"When Does Text Inform? Benchmarking Information-Theoretic Metrics for Multimodal Time-Series Forecasting\"."
         language: "Python"
         license: "MIT License"

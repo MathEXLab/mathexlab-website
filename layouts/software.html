@@ -3,16 +3,20 @@
 <div class="wrap">
   {{ with .Content }}<div class="page-note">{{ . }}</div>{{ end }}
   {{/* The packages come in groups (`groups` in the front matter), each under its heading.
-       One row per package: icon and name on the left, the rest on the right.
-       The icons are in static/images/software/; a package without one simply has none. */}}
+       One row per package: its logo on the left, the rest on the right. A logo holds the icon,
+       the name of the package and the lab's name (static/images/software/<name>-logo.svg, made
+       by scripts/software_logos/make_logos.py). The name is in the picture, so the heading is
+       kept for screen readers and not shown. A package with an icon and no logo shows the icon
+       above its name; one with neither shows the name. */}}
   {{ range .Params.groups }}
   <section class="software-group" id="{{ .title | anchorize }}">
     <h2>{{ .title }}</h2>
     {{ range .packages }}
     <section class="row" id="{{ .name | anchorize }}">
       <div class="software-name">
-        {{ with .icon }}<img class="software-icon" src="{{ . }}" alt="" width="48" height="48">{{ end }}
-        <h3>{{ .name }}</h3>
+        {{ if .logo }}<img class="software-logo" src="{{ .logo }}" alt="">
+        {{ else }}{{ with .icon }}<img class="software-icon" src="{{ . }}" alt="" width="48" height="48">{{ end }}{{ end }}
+        <h3{{ if .logo }} class="in-logo"{{ end }}>{{ .name }}</h3>
       </div>
       <div>
         {{ with .summary }}<p>{{ . }}</p>{{ end }}
