@@ -201,6 +201,8 @@ Create a new Markdown file under `content/positions/` or `content/seminars/` fol
 
 Global settings (site title, theme colour, social links) are in [hugo.toml](hugo.toml). Custom CSS is in [static/css/custom.css](static/css/custom.css).
 
+Visits to the public site are counted with GoatCounter (no cookies, nothing shown on the pages). The site code is `goatcounter` in `hugo.toml`; leave it empty to stop counting. Local previews are not counted.
+
 ---
 
 ## Deployment
