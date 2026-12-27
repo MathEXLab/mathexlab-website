@@ -9,3 +9,11 @@ scripts/__pycache__/
 .venv/
 venv/
 .env
+
+# What Hugo builds and keeps: made again at every build, never committed
+public/
+resources/
+.hugo_build.lock
+
+# macOS folder files
+.DS_Store
