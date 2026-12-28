@@ -154,7 +154,9 @@ Then give the paper its research area or areas in `data/publication_topics.yaml`
 
 ### Adding a software package
 
-The packages are shown in groups (Forecasting, Data Analysis). Add an entry under `packages` of the group it belongs to in `content/software/index.md` (name, summary, language, license, repo, papers). A new group is a new entry under `groups` with a `title` and its own `packages`. For its icon, put an SVG file in `static/images/software/` and name it under `icon`; the existing ones are 48 by 48 units, dark lines two units thick, with one element in the lab blue (`#1c02c3`) and one in the lab orange (`#f06c21`). A package without `icon` is shown without one.
+The packages are shown in groups (Forecasting, Data Analysis). Add an entry under `packages` of the group it belongs to in `content/software/index.md` (name, summary, language, license, repo, papers). A new group is a new entry under `groups` with a `title` and its own `packages`. For its icon, put an SVG file in `static/images/software/` and name it under `icon`; the existing ones are 48 by 48 units, dark lines two units thick, with one element in the lab blue (`#1c02c3`) and one in the lab orange (`#f06c21`).
+
+The page shows each package by its logo: the icon's drawing in white on a blue hexagon (the shape of the lab's emblem), the name of the package and "MathEXLab" under it. To make the logo, add the package to `PACKAGES` in `scripts/software_logos/make_logos.py`, run `python3 scripts/software_logos/make_logos.py`, and name the new file (`static/images/software/<name>-logo.svg`) under `logo`. With `--repos OUT` the script also writes `logo.svg` and `logo-dark.svg` for the README of each code repository. A package with `icon` and no `logo` shows the icon above its name.
 
 ### Changing the picture of a research area
 
